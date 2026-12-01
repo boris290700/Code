@@ -1,22 +1,22 @@
 # ITGC Tester – user guide
 
-A prototype tool for automated testing of IT general controls (ITGCs), built for the master thesis *Development and Empirical Evaluation of an Automated IT General Controls Testing Framework*.
+A prototype tool for automated testing of IT general controls (ITGCs).
 
-It tests the **whole population** of six common ITGCs, attribute by attribute, plus a configuration test (C7). It works with evidence from SAP, Microsoft Active Directory and Entra ID, Google Workspace, Workday, ServiceNow, Jira, Bitbucket / GitHub and Azure Data Factory, and with screenshots. Every item is marked **PASS**, **EXCEPTION** or **REVIEW**, and attributes that the evidence doesn't allow to test are marked **NOT TESTED**. The auditor records a decision on each flagged item, and the tool exports a **Big4-style workpaper** for each control (leadsheet, C&A of IPE, population, testing table, exceptions). It also calculates the evaluation metrics for the thesis experiment (precision, recall, F1, coverage, Cohen's kappa).
+It tests the **whole population** of six common ITGCs, attribute by attribute, plus a configuration test (C7). It works with evidence from SAP, Microsoft Active Directory and Entra ID, Google Workspace, Workday, ServiceNow, Jira, Bitbucket / GitHub and Azure Data Factory, and with screenshots. Every item is marked **PASS**, **EXCEPTION** or **REVIEW**, and attributes that the evidence doesn't allow to test are marked **NOT TESTED**. The auditor records a decision on each flagged item, and the tool exports a **Big4-style workpaper** for each control (leadsheet, C&A of IPE, population, testing table, exceptions). It can also measure its accuracy against an answer key and compare it with manual testing (precision, recall, F1, coverage, Cohen's kappa).
 
 Version 2 adds:
 - tolerance for real-world exports (see section 4);
 - testing a single control or any selection of controls;
 - the Big4-style workpaper.
 
-Aligned with the thesis draft (v7):
-- **Controls as in Table 2.2.** Thesis wording of each control, its IT process and the audit judgement it requires. These are shown on the scope screen, in "How this was tested" and on the leadsheet.
-- **AI-assisted column mapping (3.4 / 3.8).** For exports the tool does not recognise, **Suggest columns with AI** in step 3 asks the local model which column holds which field. It sees column names and three example values per column. Proposals fill only unmapped fields, must be real columns, are marked "AI" for the auditor to check, and are listed in the run log. A model that is not on this computer needs explicit consent.
-- **Manual conclusions Pass / Not pass / Investigation required (2.3.2).** The manual-results template and the evaluation use them. **Strict** counts only "Not pass" (and EXCEPTION for the tool); **lenient** also counts "Investigation required" (and REVIEW) (4.2).
-- **Review workload (4.3).** The evaluation shows EXCEPTION / REVIEW / NOT TESTED per control and the share of the population the auditor still has to review.
-- **Effort log (2.3.3 / 4.5).** Active time per phase (preparation, run, review) is measured in the app. It is shown in step 7, exported, and the preparation time is written to the run log. Time outside the tool is not measured.
-- **C2 business days (1.9).** Optionally, count the deadline in business days with a public-holiday calendar. Without a calendar, removals 1–2 business days late go to REVIEW, not EXCEPTION.
-- **Re-performance of PASS items (4.8, interview Q25).** A reproducible sample of PASS items per control for the auditor to re-perform (Agree / Disagree). The results are in step 7 and in the evaluation export.
+Version 3.1 adds:
+- **Control information.** Each control shows its IT process and the level of audit judgement it requires, on the scope screen, in "How this was tested" and on the leadsheet.
+- **AI-assisted column mapping.** For exports the tool does not recognise, **Suggest columns with AI** in step 3 asks the local model which column holds which field. It sees column names and three example values per column. Proposals fill only unmapped fields, must be real columns, are marked "AI" for the auditor to check, and are listed in the run log. A model that is not on this computer needs explicit consent.
+- **Manual conclusions Pass / Not pass / Investigation required.** The manual-results template and the evaluation use them. **Strict** counts only "Not pass" (and EXCEPTION for the tool); **lenient** also counts "Investigation required" (and REVIEW).
+- **Review workload.** The evaluation shows EXCEPTION / REVIEW / NOT TESTED per control and the share of the population the auditor still has to review.
+- **Effort log.** Active time per phase (preparation, run, review) is measured in the app. It is shown in step 7, exported, and the preparation time is written to the run log. Time outside the tool is not measured.
+- **C2 business days.** Optionally, count the deadline in business days with a public-holiday calendar. Without a calendar, removals 1–2 business days late go to REVIEW, not EXCEPTION.
+- **Re-performance of PASS items.** A reproducible sample of PASS items per control for the auditor to re-perform (Agree / Disagree). The results are in step 7 and in the evaluation export.
 
 Version 3.0 (multi-system, screenshots, judgement support) adds:
 - **Many source systems, one set of rules.** The tool recognises the column names and value formats of the systems listed above, for example:
@@ -84,7 +84,7 @@ New here? **[GETTING_STARTED.md](GETTING_STARTED.md)** has step-by-step setup fo
 | 4. Settings | Set the parameters of each control (approvers, leaver days, privileged profiles, keywords…) and the leadsheet details (client control ID, owner, description). Save the settings to a file. |
 | 5. Run tests | One click. You get a summary per control and per attribute, plus a run log entry. |
 | 6. Review & export | Decide on every EXCEPTION and REVIEW item. Then **export the workpaper for each control**, or all of them. |
-| 7. Evaluate | For the experiment: load the answer key and the manual testers' results to get the metrics. |
+| 7. Evaluate | Optional: load an answer key (and manual testers' results) to measure accuracy, consistency and effort. |
 
 Your settings, decisions and run history are remembered in this browser. Decisions are saved per engagement (client and period). After a page reload, load the same files and run again, and your decisions come back for every item whose tool result hasn't changed. Each decision records who made it and when. **Start a new engagement** (step 1) deletes everything the app stored in the browser, so one client's approver lists, user IDs and comments never carry over to the next client. Export the workpaper and the settings file to keep them.
 
@@ -180,7 +180,7 @@ Review safeguards in the workpaper:
 | Job runs | TBTCO / SM37 | Task Scheduler | Azure Data Factory, Control-M, Jenkins |
 | Configuration (C7) | RSPARAM / RZ11 export | `Get-ADDefaultDomainPasswordPolicy \| Export-Csv`; screenshots of Entra ID / Google security settings | screenshots of branch protection |
 
-The column names in the tool come from the exports' documentation and from the synthetic datasets. **Check them against a real export of your client** before the experiment. If a column isn't recognised, pick it in step 3; that works for any column name.
+The column names in the tool come from the exports' documentation and from the synthetic datasets. **Check them against a real export of your client** before relying on the results. If a column isn't recognised, pick it in step 3; that works for any column name.
 
 **Screenshots as evidence.** Use dated screenshots that show the system (name or URL) and the system date, taken by you or in front of you. The C&A sheet of the C7 workpaper lists every screenshot with its SHA-256 and asks who took it and when.
 
@@ -201,13 +201,13 @@ The AI is used for three things, each switched on separately in step 4:
 4. In the app, go to Settings → *Written notes, screenshots and AI support*. Choose the language model and/or tick the screenshot and proposal switches. Enter provider Ollama, address `http://localhost:11434`, text model `llama3.1:8b` and vision model `qwen2.5vl:7b`, then click **Test connection**.
 5. For the consistency measurement, set **Repeat each check (runs)** to 5.
 
-The AI parts (text, screenshots, proposals) were tested with a **simulated** model only, not with a real one. Test them with Ollama before the experiment. How well a real vision model reads screenshots is an open question for the thesis, not a result.
+The AI parts (text, screenshots, proposals) were tested with a **simulated** model only, not with a real one. Test them with Ollama before relying on them. How well a real vision model reads screenshots has not been measured.
 
 Notes:
 - **Address not on this computer:** if it isn't `localhost`, the run stops and asks for explicit confirmation before any evidence text is sent. The run log and the workpaper record whether evidence left the computer.
-- **`OLLAMA_ORIGINS=*`** lets *any* web page open in your browser use the local model, not only this app. That's acceptable on a thesis or test computer. On a work computer, ask IT whether a narrower setting is needed, and turn it off when you're done.
+- **`OLLAMA_ORIGINS=*`** lets *any* web page open in your browser use the local model, not only this app. That's acceptable on a test computer. On a work computer, ask IT whether a narrower setting is needed, and turn it off when you're done.
 
-## 8. Test data and the thesis experiment
+## 8. Test data and evaluation
 
 Three synthetic datasets. The first two have the **same 47 seeded deviations** (SAP); the third is a different company on other systems:
 
@@ -226,12 +226,12 @@ Results of the keyword rules:
 | Messy | 47/47 | 13: exactly the planted ambiguous records, all REVIEW, none called an EXCEPTION |
 | Multi-system (vision model simulated) | 27/27 | 11: exactly the planted ambiguous records, all REVIEW |
 
-**Important for interpreting the results:** the rules and all three datasets were designed together (see Section 3.5 of the thesis on validity). The real test of the tool is real or independently prepared data.
+**Important for interpreting the results:** the rules and all three datasets were designed together. The real test of the tool is real or independently prepared data.
 
-Running the experiment:
-1. **Automated conditions:** A1 = keyword rules; A2 = AI with 5 runs. Note the run time from the run log and your set-up time.
-2. **Manual condition (M):** give participants only the evidence (ideally the messy exports), never the answer key, plus the control descriptions. Collect their results in the template from step 7 (**Download template**).
-3. **Hybrid condition (H):** review the flagged items in step 6 and time it.
+Comparing the tool with manual testing:
+1. **Tool:** run the tests with keyword rules, and optionally with a local language model (5 runs for the consistency measure). The effort log in step 7 records the time.
+2. **Manual testers:** give them only the evidence (ideally the messy exports) and the control descriptions, never the answer key. Collect their results in the template from step 7 (**Download template**).
+3. **Tool + auditor:** review the flagged items in step 6; the effort log records the review time.
 4. In step 7, load the answer key and the manual results, then **Export evaluation**. For the messy data use `messy_FY2025/ITGC_messy_answer_key_CONFIDENTIAL.xlsx` (first sheet = deviations).
 
 ## 9. Changing the tool and automated tests
