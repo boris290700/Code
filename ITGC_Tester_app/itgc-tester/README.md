@@ -4,64 +4,33 @@ A prototype tool for automated testing of IT general controls (ITGCs).
 
 It tests the **whole population** of six common ITGCs, attribute by attribute, plus a configuration test (C7). It works with evidence from SAP, Microsoft Active Directory and Entra ID, Google Workspace, Workday, ServiceNow, Jira, Bitbucket / GitHub and Azure Data Factory, and with screenshots. Every item is marked **PASS**, **EXCEPTION** or **REVIEW**, and attributes that the evidence doesn't allow to test are marked **NOT TESTED**. The auditor records a decision on each flagged item, and the tool exports a **Big4-style workpaper** for each control (leadsheet, C&A of IPE, population, testing table, exceptions). It can also measure its accuracy against an answer key and compare it with manual testing (precision, recall, F1, coverage, Cohen's kappa).
 
-Version 2 adds:
-- tolerance for real-world exports (see section 4);
-- testing a single control or any selection of controls;
-- the Big4-style workpaper.
-
-Version 3.1 adds:
-- **Control information.** Each control shows its IT process and the level of audit judgement it requires, on the scope screen, in "How this was tested" and on the leadsheet.
-- **AI-assisted column mapping.** For exports the tool does not recognise, **Suggest columns with AI** in step 3 asks the local model which column holds which field. It sees column names and three example values per column. Proposals fill only unmapped fields, must be real columns, are marked "AI" for the auditor to check, and are listed in the run log. A model that is not on this computer needs explicit consent.
-- **Manual conclusions Pass / Not pass / Investigation required.** The manual-results template and the evaluation use them. **Strict** counts only "Not pass" (and EXCEPTION for the tool); **lenient** also counts "Investigation required" (and REVIEW).
-- **Review workload.** The evaluation shows EXCEPTION / REVIEW / NOT TESTED per control and the share of the population the auditor still has to review.
-- **Effort log.** Active time per phase (preparation, run, review) is measured in the app. It is shown in step 7, exported, and the preparation time is written to the run log. Time outside the tool is not measured.
-- **C2 business days.** Optionally, count the deadline in business days with a public-holiday calendar. Without a calendar, removals 1–2 business days late go to REVIEW, not EXCEPTION.
-- **Re-performance of PASS items.** A reproducible sample of PASS items per control for the auditor to re-perform (Agree / Disagree). The results are in step 7 and in the evaluation export.
-
-Version 3.0 (multi-system, screenshots, judgement support) adds:
-- **Many source systems, one set of rules.** The tool recognises the column names and value formats of the systems listed above, for example:
+Main features:
+- **Many source systems, one set of rules.** The tool recognises the column names and value formats of the systems listed above, and tolerates real-world exports (section 4). For example:
   - `accountEnabled = True` means *active*;
   - AD `userAccountControl` 514 means *disabled*;
   - AD 18-digit timestamps, "Never logged in", Jira dates like `14/Mar/25 9:30 AM`, and time spans like `90.00:00:00` (days).
-  HR lists are linked to accounts by user ID **or e-mail**.
-- **Platform presets** (step 1): SAP, Active Directory, Entra ID, Google Workspace, or "other" for user accounts; SAP transports or a code repository (Bitbucket / GitHub / Azure DevOps with Jira or ServiceNow) for changes. A preset fills the parameters that differ per system: privileged roles, user types, technical deployment users, the change-reference pattern and the configuration requirements. The rules themselves don't change.
-- **Code repositories as deployments.** A pull request merged into the production branch counts as a deployment. Declined, open and feature-branch pull requests are left out of the population (shown in the derivation). C5 accepts "the author merged it, but an independent reviewer approved it".
-- **C7 Security configuration** (new, optional). One item per required setting (password length, lockout, MFA, branch protection…). The evidence is a settings export (long, like SAP RSPARAM, or wide, like `Get-ADDefaultDomainPasswordPolicy | Export-Csv`) and/or **screenshots**.
-- **Screenshot review.** An optional local *vision* model reads the value of each setting and the system and date the screenshot shows. A **rule**, not the AI, compares the value with the requirement:
-  - an AI reading never becomes a PASS on its own: "meets" goes to REVIEW until you confirm it;
-  - without AI, you type the **value seen** and the rule judges it.
-- **Judgement support.** Every attribute has written *guidance* on how to resolve a REVIEW item. You can attach a screenshot to any flagged item. An optional local model gives an **AI proposal** (decision + reasoning + what evidence is missing). It is recorded next to your decision and never applied automatically. Step 7 measures how often the proposals agree with your decisions (agreement, Cohen's kappa, share accepted as proposed).
-- A synthetic **multi-system dataset** with 27 seeded deviations, 11 planted ambiguous records and a rendered Bitbucket screenshot (section 8).
-- **Results you can trace.** Step 5 opens with an overview (totals and a control × result table). Every number, attribute and item can be clicked: a number shows the items behind it; an item shows each check (rule → what was found → tickmark), why it got its result, the data the tool used and the original record with its sheet and row number; "How this was tested" shows the population derivation, the evidence used, the C&A check results, each attribute's rule and procedure, and the parameters applied. The item ID on the Review screen opens the same trace.
 
-Version 2.1 (review hardening) closes gaps a senior reviewer would raise:
-- **No false PASS:**
-  - Keywords must start a word, so "UAT" no longer matches "evaluation".
-  - A positive word next to a negation ("UAT not performed") goes to REVIEW.
+  HR lists are linked to accounts by user ID **or e-mail**. For exports the tool does not recognise, **Suggest columns with AI** (step 3) asks a local model which column holds which field. Its proposals are marked "AI" for the auditor to check and are listed in the run log.
+- **Platform presets** (step 1): SAP, Active Directory, Entra ID, Google Workspace, or "other" for user accounts; SAP transports or a code repository (Bitbucket / GitHub / Azure DevOps with Jira or ServiceNow) for changes. A preset fills the parameters that differ per system, such as privileged roles, user types, technical deployment users, the change-reference pattern and the configuration requirements. The rules themselves don't change.
+- **Any selection of controls.** Test one control or all seven. Each control shows its IT process and the level of audit judgement it requires.
+- **Code repositories as deployments.** A pull request merged into the production branch counts as a deployment. Declined, open and feature-branch pull requests are left out of the population (shown in the derivation). C5 accepts "the author merged it, but an independent reviewer approved it".
+- **C7 Security configuration** (optional). One item per required setting (password length, lockout, MFA, branch protection…). The evidence is a settings export (long, like SAP RSPARAM, or wide, like `Get-ADDefaultDomainPasswordPolicy | Export-Csv`) and/or **screenshots**. An optional local *vision* model reads the value shown in a screenshot, but a **rule** compares it with the requirement. An AI reading never becomes a PASS on its own. Without AI, you type the **value seen**.
+- **No false PASS.**
+  - When the tool is not sure, the item goes to REVIEW: for example a negation next to a positive word ("UAT not performed"), duplicates with different content, a leaver still active close to period end, or a C2 removal 1–2 business days late when no holiday calendar is given.
   - An item where nothing could be tested is NOT TESTED, not PASS.
-  - A leaver still active close to period end goes to REVIEW.
-- **New rule elements:**
-  - C1: an empty creator goes to REVIEW.
-  - C3: approval is checked per profile.
-  - C4: approval by the developer is an exception, and emergency post-approval must come within *N* days.
-  - Duplicates with different content go to REVIEW.
-  - Users without a user type stay in the population.
-- **Safety stops:**
-  - A blank or reversed audit period stops the run.
   - An empty population is never reported as "no exceptions".
-  - Day/month order that was only assumed is a WARNING.
-  - Settings that make a rule meaningless are reported.
-- **Workpaper:**
-  - tool-reliance statement and results fingerprint;
-  - population completeness risks per control;
-  - who decided each item and when;
-  - "Not an exception" needs a reason;
-  - review sign-off left empty for the reviewer;
-  - tool-output sheets protected against accidental edits.
-- **Data protection:**
-  - Decisions are kept per engagement.
-  - **Start a new engagement** deletes everything stored in the browser.
-  - A language model that is not on this computer needs explicit confirmation, and the run log records it.
+  - A blank or reversed audit period stops the run.
+- **Results you can trace.** Step 5 opens with an overview, and every number, attribute and item can be clicked:
+  - an item shows each check (rule → what was found → tickmark), the data used and the original record with its sheet and row number;
+  - "How this was tested" shows the population derivation, the evidence, the C&A checks, the rules and the parameters.
+- **Judgement support.** Every attribute has written *guidance* on how to resolve a REVIEW item. You can attach a screenshot to any flagged item. An optional local model gives an **AI proposal** (decision, reasoning, missing evidence), which is recorded next to your decision and never applied automatically.
+- **Big4-style workpaper** per control (section 5). It includes a tool-reliance statement, a results fingerprint, population completeness risks, and who decided each item and when. "Not an exception" needs a reason, and the tool-output sheets are protected against accidental edits.
+- **Validation and evaluation** (step 7):
+  - accuracy against an answer key (strict and lenient count);
+  - comparison with manual testers' results (Pass / Not pass / Investigation required);
+  - review workload, an effort log of active time per phase, and agreement of the AI proposals with your decisions;
+  - re-performance of a reproducible sample of PASS items.
+- **Data protection.** Everything runs inside the browser. Decisions are kept per engagement, and **Start a new engagement** deletes everything stored in the browser. A language model that is not on this computer needs explicit confirmation, and the run log records it.
 
 ---
 
@@ -155,7 +124,7 @@ Ticketing tools and SAP exports are rarely as tidy as the demo file. The reader 
 | Src *n* … | .6.n | The evidence as received, with source row numbers |
 | Parameters & log | .7 | Run log (run ID, timestamp, tool version, settings fingerprint, file hashes), control parameters, mapping |
 
-Leadsheet counts are Excel formulas over the testing table, so decisions entered later in Excel update the leadsheet. **Export raw results** still gives the flat all-controls file from version 1.
+Leadsheet counts are Excel formulas over the testing table, so decisions entered later in Excel update the leadsheet. **Export raw results** gives one flat file with the results of all controls.
 
 Review safeguards in the workpaper:
 - The **leadsheet** includes:
@@ -242,7 +211,7 @@ Comparing the tool with manual testing:
 
 | Command | Checks |
 |---|---|
-| `node tests/test_engine.js` | Clean data: populations, 100% recall and precision, AI mode with a simulated model, hallucination guard, kappa; the 2.1 safeguards on small hand-made cases (keyword and negation rules, AI cannot overrule a negative keyword, non-local AI refused, invalid period, results fingerprint, C1–C5 rule additions, NOT TESTED items) |
+| `node tests/test_engine.js` | Clean data: populations, 100% recall and precision, AI mode with a simulated model, hallucination guard, kappa; the safeguards on small hand-made cases (keyword and negation rules, AI cannot overrule a negative keyword, non-local AI refused, invalid period, results fingerprint, C1–C5 rule additions, NOT TESTED items) |
 | `node tests/test_messy.js` | Messy exports: reading, auto-mapping, date and ID formats, recall, planted REVIEW items, NOT TESTED handling, single-control scope, workpaper for every control |
 | `node tests/test_multisystem.js` | Multi-system exports: new value formats, platform preset, auto-mapping of 11 exports (incl. the wide AD export), recall 27/27, planted REVIEW items, C5 with peer review, C7 with a simulated vision model, "value seen", vision off, non-local model refused, AI proposals and their safeguards, workpapers |
 | `node tests/test_browser.js` | Clicks through the built app in headless Edge/Chrome: single-control run on messy files, workpaper download, all seven controls on demo data, evaluation, run log fingerprint, "Start a new engagement" wipes stored data, Entra ID + Bitbucket preset with C7 on an AD export and a screenshot ("value seen"), AI proposal accepted (model simulated in the page) |
