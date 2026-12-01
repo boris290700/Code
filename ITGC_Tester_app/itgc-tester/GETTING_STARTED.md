@@ -62,13 +62,13 @@ You should see 9 exceptions and 5 review items. The review items are tickets wit
 
 ### A5. Using your own data
 
-1. Put your extracts (`.xlsx`, `.csv` or SAP `.txt` exports) in the folder `itgc-tester/real_data/`. Git ignores this folder, so the data is never committed.
-2. In step 1, choose the controls you are testing.
+1. Put your extracts (`.xlsx`, `.csv`, `.txt` exports and `.png` / `.jpg` screenshots) in the folder `itgc-tester/real_data/`. Git ignores this folder, so the data is never committed.
+2. In step 1, choose the platform preset (where the user accounts live, how changes reach production) and click **Apply preset**, then choose the controls you are testing.
 3. In step 2, load your files. Sheets and columns are matched automatically.
 4. In step 3, check the mapping, correct it where needed and read every WARNING.
 5. In step 4, set the control parameters and the client's control description. Click **Save settings to file** for the audit documentation.
 
-See `README.md` sections 4 and 6 for what the tool handles and for typical SAP sources.
+See `README.md` sections 4 and 6 for what the tool handles and for typical sources per system (SAP, AD, Entra ID, Google, ServiceNow, Jira, Bitbucket…). To try another platform first, load the files in `sample_data/multisystem_FY2025/` (see its `README.txt`).
 
 ---
 
@@ -109,6 +109,7 @@ cd "C:\Users\<you>\...\itgc-tester"        (Windows)
 cd ~/.../itgc-tester                        (Mac)
 node tests/test_engine.js                   # clean demo data
 node tests/test_messy.js                    # real-world style exports, workpapers
+node tests/test_multisystem.js              # Entra ID, Workday, Jira, Bitbucket, ADF, screenshot
 node tests/test_browser.js                  # clicks through the app in headless Edge/Chrome
 ```
 
@@ -163,6 +164,7 @@ After editing, run this from the `itgc-tester` folder:
 ```
 node tests/test_engine.js     # check the logic still works
 node tests/test_messy.js
+node tests/test_multisystem.js
 python build.py               # Windows (or: py build.py)
 python3 build.py              # Mac
 node tests/test_browser.js    # check the rebuilt app

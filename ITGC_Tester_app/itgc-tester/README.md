@@ -2,12 +2,37 @@
 
 A prototype tool for automated testing of IT general controls (ITGCs), built for the master thesis *Development and Empirical Evaluation of an Automated IT General Controls Testing Framework*.
 
-It tests the **whole population** of six common SAP ITGCs, attribute by attribute. Every item is marked **PASS**, **EXCEPTION** or **REVIEW**, and attributes that the evidence doesn't allow to test are marked **NOT TESTED**. The auditor records a decision on each flagged item, and the tool exports a **Big4-style workpaper** for each control (leadsheet, C&A of IPE, population, testing table, exceptions). It also calculates the evaluation metrics for the thesis experiment (precision, recall, F1, coverage, Cohen's kappa).
+It tests the **whole population** of six common ITGCs, attribute by attribute, plus a configuration test (C7). It works with evidence from SAP, Microsoft Active Directory and Entra ID, Google Workspace, Workday, ServiceNow, Jira, Bitbucket / GitHub and Azure Data Factory, and with screenshots. Every item is marked **PASS**, **EXCEPTION** or **REVIEW**, and attributes that the evidence doesn't allow to test are marked **NOT TESTED**. The auditor records a decision on each flagged item, and the tool exports a **Big4-style workpaper** for each control (leadsheet, C&A of IPE, population, testing table, exceptions). It also calculates the evaluation metrics for the thesis experiment (precision, recall, F1, coverage, Cohen's kappa).
 
 Version 2 adds:
 - tolerance for real-world exports (see section 4);
 - testing a single control or any selection of controls;
 - the Big4-style workpaper.
+
+Aligned with the thesis draft (v7):
+- **Controls as in Table 2.2.** Thesis wording of each control, its IT process and the audit judgement it requires. These are shown on the scope screen, in "How this was tested" and on the leadsheet.
+- **AI-assisted column mapping (3.4 / 3.8).** For exports the tool does not recognise, **Suggest columns with AI** in step 3 asks the local model which column holds which field. It sees column names and three example values per column. Proposals fill only unmapped fields, must be real columns, are marked "AI" for the auditor to check, and are listed in the run log. A model that is not on this computer needs explicit consent.
+- **Manual conclusions Pass / Not pass / Investigation required (2.3.2).** The manual-results template and the evaluation use them. **Strict** counts only "Not pass" (and EXCEPTION for the tool); **lenient** also counts "Investigation required" (and REVIEW) (4.2).
+- **Review workload (4.3).** The evaluation shows EXCEPTION / REVIEW / NOT TESTED per control and the share of the population the auditor still has to review.
+- **Effort log (2.3.3 / 4.5).** Active time per phase (preparation, run, review) is measured in the app. It is shown in step 7, exported, and the preparation time is written to the run log. Time outside the tool is not measured.
+- **C2 business days (1.9).** Optionally, count the deadline in business days with a public-holiday calendar. Without a calendar, removals 1–2 business days late go to REVIEW, not EXCEPTION.
+- **Re-performance of PASS items (4.8, interview Q25).** A reproducible sample of PASS items per control for the auditor to re-perform (Agree / Disagree). The results are in step 7 and in the evaluation export.
+
+Version 3.0 (multi-system, screenshots, judgement support) adds:
+- **Many source systems, one set of rules.** The tool recognises the column names and value formats of the systems listed above, for example:
+  - `accountEnabled = True` means *active*;
+  - AD `userAccountControl` 514 means *disabled*;
+  - AD 18-digit timestamps, "Never logged in", Jira dates like `14/Mar/25 9:30 AM`, and time spans like `90.00:00:00` (days).
+  HR lists are linked to accounts by user ID **or e-mail**.
+- **Platform presets** (step 1): SAP, Active Directory, Entra ID, Google Workspace, or "other" for user accounts; SAP transports or a code repository (Bitbucket / GitHub / Azure DevOps with Jira or ServiceNow) for changes. A preset fills the parameters that differ per system: privileged roles, user types, technical deployment users, the change-reference pattern and the configuration requirements. The rules themselves don't change.
+- **Code repositories as deployments.** A pull request merged into the production branch counts as a deployment. Declined, open and feature-branch pull requests are left out of the population (shown in the derivation). C5 accepts "the author merged it, but an independent reviewer approved it".
+- **C7 Security configuration** (new, optional). One item per required setting (password length, lockout, MFA, branch protection…). The evidence is a settings export (long, like SAP RSPARAM, or wide, like `Get-ADDefaultDomainPasswordPolicy | Export-Csv`) and/or **screenshots**.
+- **Screenshot review.** An optional local *vision* model reads the value of each setting and the system and date the screenshot shows. A **rule**, not the AI, compares the value with the requirement:
+  - an AI reading never becomes a PASS on its own: "meets" goes to REVIEW until you confirm it;
+  - without AI, you type the **value seen** and the rule judges it.
+- **Judgement support.** Every attribute has written *guidance* on how to resolve a REVIEW item. You can attach a screenshot to any flagged item. An optional local model gives an **AI proposal** (decision + reasoning + what evidence is missing). It is recorded next to your decision and never applied automatically. Step 7 measures how often the proposals agree with your decisions (agreement, Cohen's kappa, share accepted as proposed).
+- A synthetic **multi-system dataset** with 27 seeded deviations, 11 planted ambiguous records and a rendered Bitbucket screenshot (section 8).
+- **Results you can trace.** Step 5 opens with an overview (totals and a control × result table). Every number, attribute and item can be clicked: a number shows the items behind it; an item shows each check (rule → what was found → tickmark), why it got its result, the data the tool used and the original record with its sheet and row number; "How this was tested" shows the population derivation, the evidence used, the C&A check results, each attribute's rule and procedure, and the parameters applied. The item ID on the Review screen opens the same trace.
 
 Version 2.1 (review hardening) closes gaps a senior reviewer would raise:
 - **No false PASS:**
@@ -69,12 +94,13 @@ Each control is tested as a set of attributes (A, B, C…), the way an audit tes
 
 | ID | Control | Attributes | Evidence |
 |---|---|---|---|
-| C1 | New user access approved before creation | A request exists · B request approved · C authorised, independent approver · D approved before creation | User master, access request tickets |
-| C2 | Leavers' access removed timely | A user account identified · B access removed within *N* days · C no logon after termination | HR list, user master, lock history (optional) |
-| C3 | Privileged access restricted | A no unapproved privileged profile (checked per profile when the approved list names profiles) | User master, profiles/roles, approved list (optional) |
-| C4 | Changes approved and tested before import | A change ticket exists · B approved before import, not by the developer (emergency: within *N* days after) · C user acceptance testing evidenced | Transports, change tickets |
-| C5 | Developers do not import own changes | A importer is not the developer | Transports |
-| C6 | Failed jobs followed up | A incident logged · B incident resolved · C resolution documented | Job runs, incidents |
+| C1 | New user access is requested and approved before granted in the system | A request exists · B request approved · C authorised, independent approver · D approved before creation | User master, access request tickets |
+| C2 | Access of terminated users is deprovisioned in a timely manner | A user account identified · B access removed within *N* days · C no logon after termination | HR list, user master, lock history (optional) |
+| C3 | Privileged access is restricted to authorised users | A no unapproved privileged profile (checked per profile when the approved list names profiles) | User master, profiles/roles, approved list (optional) |
+| C4 | Changes are approved and tested before deployment to production | A change ticket exists · B approved before import, not by the developer (emergency: within *N* days after) · C user acceptance testing evidenced | Transports, change tickets |
+| C5 | Developers do not deploy their own changes to production | A importer is not the developer | Transports |
+| C6 | Failed batch jobs are resolved in accordance with the standards | A incident logged · B incident resolved · C resolution documented | Job / pipeline runs, incidents |
+| C7 | Security configuration meets the policy (optional) | A setting meets the requirement · B screenshot evidence reliable (shows system and date) | Settings export and/or screenshots |
 
 **Result of an attribute:**
 
@@ -142,32 +168,40 @@ Review safeguards in the workpaper:
 - **Reviewed by** is left empty for the reviewer to sign. The reviewer named in step 1 appears as *Planned reviewer*.
 - The **Testing table**, **Population**, **Src** and **Parameters & log** sheets are protected without a password. Tool results can't be changed by accident, while yellow cells, filters and formatting stay usable.
 
-## 6. Using real SAP data
+## 6. Using real data – typical sources per system
 
-Typical sources:
+| Evidence | SAP | Microsoft / Google | Code, tickets, jobs |
+|---|---|---|---|
+| User accounts (type, created, status, valid to, last logon) | USR02 via SE16N, SUIM RSUSR200 | AD: `Get-ADUser -Filter * -Properties whenCreated,Enabled,LastLogonDate,AccountExpirationDate,mail \| Export-Csv`; Entra ID: *Users → Download users* (+ sign-in activity); Google: *Admin console → Users → Download* | – |
+| Lock / disable history | USH02 / SUIM RSUSR100N | AD security events 4725 / 4722; Entra ID audit log (*Disable account*); Google admin audit log | – |
+| Roles / groups | UST04, AGR_USERS | AD group members; Entra ID *Roles and administrators* export (incl. PIM eligible); Google admin roles | repository permissions |
+| Deployments to production | E070 + STMS / TPALOG | – | Bitbucket / GitHub pull requests (state, destination branch, merged by, approvers); Azure DevOps releases |
+| Change tickets, access requests, incidents | – | – | ServiceNow (CHG, RITM, INC), Jira / Jira Service Management |
+| Job runs | TBTCO / SM37 | Task Scheduler | Azure Data Factory, Control-M, Jenkins |
+| Configuration (C7) | RSPARAM / RZ11 export | `Get-ADDefaultDomainPasswordPolicy \| Export-Csv`; screenshots of Entra ID / Google security settings | screenshots of branch protection |
 
-| Evidence | Typical SAP / tool source |
-|---|---|
-| User master (type, created on/by, lock flag, valid to, last logon) | USR02 via SE16N, or SUIM RSUSR200 |
-| Lock history | USH02 / change documents for users (SUIM RSUSR100N) – USR02 holds only the lock flag |
-| Profiles / roles | UST04 (profiles) or AGR_USERS (roles) |
-| Transports to production | E070 (owner) + import history from STMS or TPALOG (import time, importing user) |
-| Batch jobs | TBTCO via SE16N or SM37 (status A / Canceled = failed) |
-| HR leavers, access requests, change tickets, incidents | HR system and ticketing tool exports (ServiceNow, Jira…) |
+The column names in the tool come from the exports' documentation and from the synthetic datasets. **Check them against a real export of your client** before the experiment. If a column isn't recognised, pick it in step 3; that works for any column name.
+
+**Screenshots as evidence.** Use dated screenshots that show the system (name or URL) and the system date, taken by you or in front of you. The C&A sheet of the C7 workpaper lists every screenshot with its SHA-256 and asks who took it and when.
 
 Put real (anonymised) extracts in `real_data/` – git ignores that folder. Follow your firm's data protection rules: pseudonymise user IDs if possible and never use a cloud AI service with client data.
 
 ## 7. Setting up a local AI model (optional)
 
+The AI is used for three things, each switched on separately in step 4:
+- **written notes** (C4 test evidence, C6 resolution) – instead of the keyword rules;
+- **reading screenshots** (C7) – needs a *vision* model;
+- **judgement proposals** on the Review screen.
+
 1. Install **Ollama** from ollama.com.
-2. Download a model in a terminal: `ollama pull llama3.1:8b`
+2. Download the models in a terminal: `ollama pull llama3.1:8b` (text) and `ollama pull qwen2.5vl:7b` (vision; `llama3.2-vision` or `gemma3` also read images). Check the exact names with `ollama list`.
 3. Allow the app to call it by starting Ollama with the setting `OLLAMA_ORIGINS=*`:
    - **Windows:** System Properties → Environment Variables → add `OLLAMA_ORIGINS` with value `*`, then restart Ollama.
    - **Mac:** in Terminal run `launchctl setenv OLLAMA_ORIGINS "*"`, then restart Ollama.
-4. In the app, go to Settings → Free-text assessment → *Language model*, choose provider Ollama with address `http://localhost:11434` and model `llama3.1:8b`, then click **Test connection**.
+4. In the app, go to Settings → *Written notes, screenshots and AI support*. Choose the language model and/or tick the screenshot and proposal switches. Enter provider Ollama, address `http://localhost:11434`, text model `llama3.1:8b` and vision model `qwen2.5vl:7b`, then click **Test connection**.
 5. For the consistency measurement, set **Repeat each check (runs)** to 5.
 
-The AI part was tested with a simulated model only, not with a real one. Test it with Ollama before the experiment.
+The AI parts (text, screenshots, proposals) were tested with a **simulated** model only, not with a real one. Test them with Ollama before the experiment. How well a real vision model reads screenshots is an open question for the thesis, not a result.
 
 Notes:
 - **Address not on this computer:** if it isn't `localhost`, the run stops and asks for explicit confirmation before any evidence text is sent. The run log and the workpaper record whether evidence left the computer.
@@ -175,12 +209,14 @@ Notes:
 
 ## 8. Test data and the thesis experiment
 
-Two synthetic datasets with the **same 47 seeded deviations**:
+Three synthetic datasets. The first two have the **same 47 seeded deviations** (SAP); the third is a different company on other systems:
 
 | Dataset | What it is |
 |---|---|
 | `sample_data/ITGC_synthetic_evidence_FY2025.xlsx` | Clean: one workbook, technical SAP column names, ISO dates, all fields filled. Built into the app as the demo. |
 | `sample_data/messy_FY2025/` | **Real-world version**: ten exports in typical formats (SE16N UTF-16 text, ServiceNow Excel with title rows, STMS log, SM37 CSV…). It has all the problems listed in section 4, plus **13 planted ambiguous records** that are not deviations but must go to REVIEW. Generated by `tools/make_messy_dataset.js`; see its `README.txt`. |
+| `sample_data/multisystem_FY2025/` | **Multi-system**: "Demo Payments SIA" on Entra ID, Workday, ServiceNow, Jira, Bitbucket, Azure Data Factory, an AD password policy export and a Bitbucket screenshot. **27 seeded deviations** (C1–C7) and **11 planted ambiguous records**. Use the presets Entra ID + code repository and the approvers listed in its `README.txt`. Generated by `tools/make_multisystem_dataset.js`. |
+| `sample_data/SAP_RSPARAM_security_parameters.csv` | SAP security parameters for C7 in the demo (all compliant). |
 
 Results of the keyword rules:
 
@@ -188,8 +224,9 @@ Results of the keyword rules:
 |---|---|---|
 | Clean | 47/47 | 0 |
 | Messy | 47/47 | 13: exactly the planted ambiguous records, all REVIEW, none called an EXCEPTION |
+| Multi-system (vision model simulated) | 27/27 | 11: exactly the planted ambiguous records, all REVIEW |
 
-**Important for interpreting the results:** the rules and both datasets were designed together (see Section 3.5 of the thesis on validity). The real test of the tool is real or independently prepared data.
+**Important for interpreting the results:** the rules and all three datasets were designed together (see Section 3.5 of the thesis on validity). The real test of the tool is real or independently prepared data.
 
 Running the experiment:
 1. **Automated conditions:** A1 = keyword rules; A2 = AI with 5 runs. Note the run time from the run log and your set-up time.
@@ -207,9 +244,10 @@ Running the experiment:
 |---|---|
 | `node tests/test_engine.js` | Clean data: populations, 100% recall and precision, AI mode with a simulated model, hallucination guard, kappa; the 2.1 safeguards on small hand-made cases (keyword and negation rules, AI cannot overrule a negative keyword, non-local AI refused, invalid period, results fingerprint, C1–C5 rule additions, NOT TESTED items) |
 | `node tests/test_messy.js` | Messy exports: reading, auto-mapping, date and ID formats, recall, planted REVIEW items, NOT TESTED handling, single-control scope, workpaper for every control |
-| `node tests/test_browser.js` | Clicks through the built app in headless Edge/Chrome: single-control run on messy files, workpaper download, all controls on demo data, evaluation, run log fingerprint, "Start a new engagement" wipes stored data |
+| `node tests/test_multisystem.js` | Multi-system exports: new value formats, platform preset, auto-mapping of 11 exports (incl. the wide AD export), recall 27/27, planted REVIEW items, C5 with peer review, C7 with a simulated vision model, "value seen", vision off, non-local model refused, AI proposals and their safeguards, workpapers |
+| `node tests/test_browser.js` | Clicks through the built app in headless Edge/Chrome: single-control run on messy files, workpaper download, all seven controls on demo data, evaluation, run log fingerprint, "Start a new engagement" wipes stored data, Entra ID + Bitbucket preset with C7 on an AD export and a screenshot ("value seen"), AI proposal accepted (model simulated in the page) |
 
-Each must end with "All checks passed". To regenerate the messy dataset: `node tools/make_messy_dataset.js`.
+Each must end with "All checks passed". To regenerate the datasets: `node tools/make_messy_dataset.js` and `node tools/make_multisystem_dataset.js` (the second renders its screenshot with Edge / Chrome if installed).
 
 ## 10. Folder contents
 
@@ -221,7 +259,9 @@ src/xlsx.js                  Excel/CSV/text reading and formatted Excel writing 
 src/app.js, style.css        user interface
 sample_data/                 clean synthetic evidence and its CONFIDENTIAL answer key
 sample_data/messy_FY2025/    real-world style exports of the same data + answer key
+sample_data/multisystem_FY2025/  Entra ID / Workday / ServiceNow / Jira / Bitbucket / ADF exports, screenshot + answer key
 tools/make_messy_dataset.js  generates the messy dataset
-tests/                       automated checks (engine, messy data, browser)
+tools/make_multisystem_dataset.js  generates the multi-system dataset and its screenshot
+tests/                       automated checks (engine, messy data, multi-system, browser)
 build.py                     builds dist/ITGC_Tester.html from src/
 ```

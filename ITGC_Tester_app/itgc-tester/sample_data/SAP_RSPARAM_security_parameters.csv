@@ -1,0 +1,11 @@
+Display Profile Parameter (RSPARAM) - system PRD, client 100
+Exported 15.01.2026 09:12 by AUDITOR01
+
+Parameter Name;User-Defined Value;System Default Value;Comment
+login/min_password_lng;10;6;Security policy 4.2
+login/fails_to_user_lock;5;5;
+login/password_expiration_time;90;0;
+login/min_password_digits;1;0;
+login/no_automatic_user_sapstar;;1;Default applies
+login/min_password_letters;1;0;
+rdisp/gui_auto_logout;1800;0;

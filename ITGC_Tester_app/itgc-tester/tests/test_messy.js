@@ -79,7 +79,7 @@ let failures = 0; const ok = (c, m) => { console.log((c ? 'PASS ' : 'FAIL ') + m
 
   // --- workpapers ---
   run.id = 'run-test'; run.started = '2026-01-20 10:00:00'; run.log = { 'Run ID': run.id, 'Settings fingerprint': 'test' };
-  for (const c of I.CONTROL_IDS) {
+  for (const c of run.controls) {
     const wb = W.build(c, { run, settings: S, decisions: {}, checks, mapped: mp, files, auditor: 'TEST', entities: mp.entities, ITGC: I, XLSX_LITE: X });
     const bytes = X.writeBook(wb), back = await X.readXlsx(bytes);
     const names = Object.keys(back);

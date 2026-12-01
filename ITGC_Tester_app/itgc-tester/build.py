@@ -10,12 +10,14 @@ src = root / 'src'
 html = (src / 'index.html').read_text(encoding='utf-8')
 # The demo workbook is embedded as text (base64) so the "Load demo dataset" link works without the file.
 demo = root / 'sample_data' / 'ITGC_synthetic_evidence_FY2025.xlsx'
+# The SAP security parameter export (RSPARAM) is embedded too, for the configuration test C7 in the demo.
+demo_cfg = root / 'sample_data' / 'SAP_RSPARAM_security_parameters.csv'
 parts = {
     '/*STYLE*/': (src / 'style.css').read_text(encoding='utf-8'),
     '/*XLSX*/': (src / 'xlsx.js').read_text(encoding='utf-8'),
     '/*ENGINE*/': (src / 'engine.js').read_text(encoding='utf-8'),
     '/*WORKPAPER*/': (src / 'workpaper.js').read_text(encoding='utf-8'),
-    '/*DEMO*/': ('window.DEMO_XLSX_B64="%s";' % base64.b64encode(demo.read_bytes()).decode()) if demo.exists() else '',
+    '/*DEMO*/': (('window.DEMO_XLSX_B64="%s";' % base64.b64encode(demo.read_bytes()).decode()) if demo.exists() else '') + (('window.DEMO_CONFIG_B64="%s";' % base64.b64encode(demo_cfg.read_bytes()).decode()) if demo_cfg.exists() else ''),
     '/*APP*/': (src / 'app.js').read_text(encoding='utf-8'),
 }
 # Fill each placeholder; "</script" is escaped so the browser does not end the code block early.

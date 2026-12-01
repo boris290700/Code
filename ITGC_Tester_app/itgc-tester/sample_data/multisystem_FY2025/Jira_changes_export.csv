@@ -1,0 +1,78 @@
+Issue key,Issue Type,Summary,Status,Reporter,Approver,Approved,Post-implementation review,UAT evidence
+PAY-101,Change,Fix rounding of fees,Done,roberts.eglite@demopay.lv,liga.balode@demopay.lv,7/Jan/25 9:30 AM,,"User acceptance testing completed by Payments key user, evidence attached."
+PAY-102,Change,Refactor invoice PDF,Done,inese.upite@demopay.lv,anna.berzina@demopay.lv,9/Jan/25 9:30 AM,,"Tested in QAS by business, screenshots attached."
+PAY-104,Change,Validate IBAN checksum,Done,dace.silina@demopay.lv,anna.berzina@demopay.lv,16/Jan/25 9:30 AM,,"User acceptance testing completed by Payments key user, evidence attached."
+PAY-105,Change,Add SEPA export field,Done,zane.vitola@demopay.lv,liga.balode@demopay.lv,18/Jan/25 9:30 AM,,"Tested in QAS by business, screenshots attached."
+PAY-106,Change,Add SEPA export field,Done,roberts.eglite@demopay.lv,anna.berzina@demopay.lv,23/Jan/25 9:30 AM,,UAT passed – sign-off by Finance key user attached.
+PAY-107,Change,Update FX rate import,Done,inese.upite@demopay.lv,liga.balode@demopay.lv,4/Jan/25 9:30 AM,,"User acceptance testing completed by Payments key user, evidence attached."
+PAY-108,Change,Validate IBAN checksum,Done,maris.kalnina@demopay.lv,anna.berzina@demopay.lv,6/Feb/25 9:30 AM,,"Tested in QAS by business, screenshots attached."
+PAY-109,Change,Refactor invoice PDF,Done,dace.silina@demopay.lv,liga.balode@demopay.lv,11/Feb/25 9:30 AM,,UAT passed – sign-off by Finance key user attached.
+PAY-110,Emergency Change,Improve login audit trail,Done,zane.vitola@demopay.lv,anna.berzina@demopay.lv,,16/Feb/25 11:00 AM,"User acceptance testing completed by Payments key user, evidence attached."
+PAY-112,Change,Refactor invoice PDF,Done,inese.upite@demopay.lv,anna.berzina@demopay.lv,20/Feb/25 9:30 AM,,UAT passed – sign-off by Finance key user attached.
+PAY-113,Change,Update FX rate import,Done,maris.kalnina@demopay.lv,liga.balode@demopay.lv,22/Feb/25 9:30 AM,,"User acceptance testing completed by Payments key user, evidence attached."
+PAY-114,Change,Fix rounding of fees,Done,dace.silina@demopay.lv,anna.berzina@demopay.lv,3/Feb/25 9:30 AM,,"Tested in QAS by business, screenshots attached."
+PAY-115,Change,Add SEPA export field,Done,zane.vitola@demopay.lv,liga.balode@demopay.lv,8/Mar/25 9:30 AM,,UAT passed – sign-off by Finance key user attached.
+PAY-116,Change,Update FX rate import,Done,roberts.eglite@demopay.lv,anna.berzina@demopay.lv,10/Mar/25 9:30 AM,,"User acceptance testing completed by Payments key user, evidence attached."
+PAY-117,Change,Refactor invoice PDF,Done,inese.upite@demopay.lv,liga.balode@demopay.lv,12/Mar/25 9:30 AM,,"Tested in QAS by business, screenshots attached."
+PAY-118,Change,Update FX rate import,Done,maris.kalnina@demopay.lv,anna.berzina@demopay.lv,17/Mar/25 9:30 AM,,UAT passed – sign-off by Finance key user attached.
+PAY-120,Emergency Change,Fix rounding of fees,Done,zane.vitola@demopay.lv,anna.berzina@demopay.lv,,25/Mar/25 11:00 AM,"Tested in QAS by business, screenshots attached."
+PAY-121,Change,Speed up statement load,Done,roberts.eglite@demopay.lv,liga.balode@demopay.lv,5/Mar/25 9:30 AM,,UAT passed – sign-off by Finance key user attached.
+PAY-122,Change,Refactor invoice PDF,Done,inese.upite@demopay.lv,anna.berzina@demopay.lv,7/Apr/25 9:30 AM,,"User acceptance testing completed by Payments key user, evidence attached."
+PAY-123,Change,Fix rounding of fees,Done,maris.kalnina@demopay.lv,liga.balode@demopay.lv,9/Apr/25 9:30 AM,,"Tested in QAS by business, screenshots attached."
+PAY-124,Change,Fix rounding of fees,Done,dace.silina@demopay.lv,anna.berzina@demopay.lv,14/Apr/25 9:30 AM,,UAT passed – sign-off by Finance key user attached.
+PAY-125,Change,Improve login audit trail,Done,zane.vitola@demopay.lv,liga.balode@demopay.lv,16/Apr/25 9:30 AM,,"User acceptance testing completed by Payments key user, evidence attached."
+PAY-126,Change,Speed up statement load,Done,roberts.eglite@demopay.lv,anna.berzina@demopay.lv,18/Apr/25 9:30 AM,,"Tested in QAS by business, screenshots attached."
+PAY-127,Change,Speed up statement load,Done,inese.upite@demopay.lv,liga.balode@demopay.lv,26/Apr/25 9:30 AM,,UAT passed – sign-off by Finance key user attached.
+PAY-128,Change,Speed up statement load,Done,maris.kalnina@demopay.lv,anna.berzina@demopay.lv,4/Apr/25 9:30 AM,,"User acceptance testing completed by Payments key user, evidence attached."
+PAY-129,Change,Add SEPA export field,Done,dace.silina@demopay.lv,liga.balode@demopay.lv,6/May/25 9:30 AM,,"Tested in QAS by business, screenshots attached."
+PAY-130,Emergency Change,Speed up statement load,Done,zane.vitola@demopay.lv,anna.berzina@demopay.lv,,13/May/25 11:00 AM,UAT passed – sign-off by Finance key user attached.
+PAY-131,Change,Improve login audit trail,Done,roberts.eglite@demopay.lv,liga.balode@demopay.lv,13/May/25 9:30 AM,,"User acceptance testing completed by Payments key user, evidence attached."
+PAY-132,Change,Fix rounding of fees,Done,inese.upite@demopay.lv,anna.berzina@demopay.lv,15/May/25 9:30 AM,,"Tested in QAS by business, screenshots attached."
+PAY-133,Change,Fix rounding of fees,Done,maris.kalnina@demopay.lv,liga.balode@demopay.lv,20/May/25 9:30 AM,,UAT passed – sign-off by Finance key user attached.
+PAY-134,Change,Validate IBAN checksum,Done,dace.silina@demopay.lv,anna.berzina@demopay.lv,22/May/25 9:30 AM,,"User acceptance testing completed by Payments key user, evidence attached."
+PAY-135,Change,Refactor invoice PDF,Done,zane.vitola@demopay.lv,zane.vitola@demopay.lv,3/May/25 9:30 AM,,"Tested in QAS by business, screenshots attached."
+PAY-136,Change,Speed up statement load,Done,roberts.eglite@demopay.lv,anna.berzina@demopay.lv,8/Jun/25 9:30 AM,,UAT passed – sign-off by Finance key user attached.
+PAY-137,Change,Update FX rate import,Done,inese.upite@demopay.lv,liga.balode@demopay.lv,10/Jun/25 9:30 AM,,"User acceptance testing completed by Payments key user, evidence attached."
+PAY-138,Change,Speed up statement load,Done,maris.kalnina@demopay.lv,anna.berzina@demopay.lv,12/Jun/25 9:30 AM,,"Tested in QAS by business, screenshots attached."
+PAY-139,Change,Improve login audit trail,Done,dace.silina@demopay.lv,liga.balode@demopay.lv,17/Jun/25 9:30 AM,,UAT passed – sign-off by Finance key user attached.
+PAY-140,Emergency Change,Fix rounding of fees,Done,zane.vitola@demopay.lv,anna.berzina@demopay.lv,,3/Jul/25 11:00 AM,"User acceptance testing completed by Payments key user, evidence attached."
+PAY-141,Change,Fix rounding of fees,Done,roberts.eglite@demopay.lv,liga.balode@demopay.lv,21/Jun/25 9:30 AM,,"Tested in QAS by business, screenshots attached."
+PAY-142,Change,Speed up statement load,Done,inese.upite@demopay.lv,anna.berzina@demopay.lv,5/Jun/25 9:30 AM,,UAT passed – sign-off by Finance key user attached.
+PAY-143,Change,Refactor invoice PDF,Done,maris.kalnina@demopay.lv,liga.balode@demopay.lv,7/Jul/25 9:30 AM,,"User acceptance testing completed by Payments key user, evidence attached."
+PAY-144,Change,Speed up statement load,Done,dace.silina@demopay.lv,anna.berzina@demopay.lv,9/Jul/25 9:30 AM,,"Tested in QAS by business, screenshots attached."
+PAY-145,Change,Update FX rate import,Done,zane.vitola@demopay.lv,liga.balode@demopay.lv,14/Jul/25 9:30 AM,,UAT passed – sign-off by Finance key user attached.
+PAY-146,Change,Refactor invoice PDF,Done,roberts.eglite@demopay.lv,anna.berzina@demopay.lv,16/Jul/25 9:30 AM,,Tested by developer in DEV.
+PAY-147,Change,Validate IBAN checksum,Done,inese.upite@demopay.lv,liga.balode@demopay.lv,18/Jul/25 9:30 AM,,"Tested in QAS by business, screenshots attached."
+PAY-148,Change,Validate IBAN checksum,Done,maris.kalnina@demopay.lv,anna.berzina@demopay.lv,23/Jul/25 9:30 AM,,UAT passed – sign-off by Finance key user attached.
+PAY-149,Change,Add SEPA export field,Done,dace.silina@demopay.lv,liga.balode@demopay.lv,4/Jul/25 9:30 AM,,"User acceptance testing completed by Payments key user, evidence attached."
+PAY-150,Emergency Change,Update FX rate import,Done,zane.vitola@demopay.lv,anna.berzina@demopay.lv,,10/Aug/25 11:00 AM,"Tested in QAS by business, screenshots attached."
+PAY-151,Change,Refactor invoice PDF,Done,roberts.eglite@demopay.lv,liga.balode@demopay.lv,11/Aug/25 9:30 AM,,UAT passed – sign-off by Finance key user attached.
+PAY-152,Change,Update FX rate import,Done,inese.upite@demopay.lv,anna.berzina@demopay.lv,13/Aug/25 9:30 AM,,UAT pending – business sign-off outstanding.
+PAY-153,Change,Update FX rate import,Done,maris.kalnina@demopay.lv,liga.balode@demopay.lv,15/Aug/25 9:30 AM,,"Tested in QAS by business, screenshots attached."
+PAY-154,Change,Update FX rate import,Done,dace.silina@demopay.lv,anna.berzina@demopay.lv,20/Aug/25 9:30 AM,,UAT passed – sign-off by Finance key user attached.
+PAY-155,Change,Validate IBAN checksum,Done,zane.vitola@demopay.lv,liga.balode@demopay.lv,22/Aug/25 9:30 AM,,"User acceptance testing completed by Payments key user, evidence attached."
+PAY-156,Change,Add SEPA export field,Done,roberts.eglite@demopay.lv,anna.berzina@demopay.lv,3/Aug/25 9:30 AM,,"Tested in QAS by business, screenshots attached."
+PAY-157,Change,Add SEPA export field,Done,inese.upite@demopay.lv,liga.balode@demopay.lv,8/Sep/25 9:30 AM,,UAT passed – sign-off by Finance key user attached.
+PAY-158,Change,Refactor invoice PDF,Done,maris.kalnina@demopay.lv,anna.berzina@demopay.lv,10/Sep/25 9:30 AM,,"User acceptance testing completed by Payments key user, evidence attached."
+PAY-159,Change,Improve login audit trail,Done,dace.silina@demopay.lv,liga.balode@demopay.lv,12/Sep/25 9:30 AM,,"Tested in QAS by business, screenshots attached."
+PAY-160,Emergency Change,Improve login audit trail,Done,zane.vitola@demopay.lv,anna.berzina@demopay.lv,,19/Sep/25 11:00 AM,UAT passed – sign-off by Finance key user attached.
+PAY-161,Change,Refactor invoice PDF,Done,roberts.eglite@demopay.lv,liga.balode@demopay.lv,19/Sep/25 9:30 AM,,"User acceptance testing completed by Payments key user, evidence attached."
+PAY-162,Change,Validate IBAN checksum,Done,inese.upite@demopay.lv,anna.berzina@demopay.lv,21/Sep/25 9:30 AM,,"Tested in QAS by business, screenshots attached."
+PAY-163,Change,Validate IBAN checksum,Done,maris.kalnina@demopay.lv,liga.balode@demopay.lv,5/Sep/25 9:30 AM,,UAT passed – sign-off by Finance key user attached.
+PAY-164,Change,Refactor invoice PDF,Done,dace.silina@demopay.lv,anna.berzina@demopay.lv,7/Oct/25 9:30 AM,,"User acceptance testing completed by Payments key user, evidence attached."
+PAY-165,Change,Fix rounding of fees,Done,zane.vitola@demopay.lv,liga.balode@demopay.lv,9/Oct/25 9:30 AM,,"Tested in QAS by business, screenshots attached."
+PAY-166,Change,Update FX rate import,Done,roberts.eglite@demopay.lv,anna.berzina@demopay.lv,14/Oct/25 9:30 AM,,UAT passed – sign-off by Finance key user attached.
+PAY-167,Change,Validate IBAN checksum,Done,inese.upite@demopay.lv,liga.balode@demopay.lv,16/Oct/25 9:30 AM,,"User acceptance testing completed by Payments key user, evidence attached."
+PAY-168,Change,Add SEPA export field,Done,maris.kalnina@demopay.lv,anna.berzina@demopay.lv,18/Oct/25 9:30 AM,,"Tested in QAS by business, screenshots attached."
+PAY-169,Change,Add SEPA export field,Done,dace.silina@demopay.lv,liga.balode@demopay.lv,23/Oct/25 9:30 AM,,UAT passed – sign-off by Finance key user attached.
+PAY-170,Emergency Change,Update FX rate import,Done,zane.vitola@demopay.lv,anna.berzina@demopay.lv,,7/Oct/25 11:00 AM,"User acceptance testing completed by Payments key user, evidence attached."
+PAY-171,Change,Validate IBAN checksum,Done,roberts.eglite@demopay.lv,liga.balode@demopay.lv,6/Nov/25 9:30 AM,,"Tested in QAS by business, screenshots attached."
+PAY-172,Change,Update FX rate import,Done,inese.upite@demopay.lv,anna.berzina@demopay.lv,11/Nov/25 9:30 AM,,UAT passed – sign-off by Finance key user attached.
+PAY-173,Change,Improve login audit trail,Done,maris.kalnina@demopay.lv,liga.balode@demopay.lv,13/Nov/25 9:30 AM,,"User acceptance testing completed by Payments key user, evidence attached."
+PAY-174,Change,Validate IBAN checksum,Done,dace.silina@demopay.lv,anna.berzina@demopay.lv,15/Nov/25 9:30 AM,,"Tested in QAS by business, screenshots attached."
+PAY-175,Change,Improve login audit trail,Done,zane.vitola@demopay.lv,liga.balode@demopay.lv,20/Nov/25 9:30 AM,,UAT passed – sign-off by Finance key user attached.
+PAY-176,Change,Validate IBAN checksum,Done,roberts.eglite@demopay.lv,anna.berzina@demopay.lv,22/Nov/25 9:30 AM,,"User acceptance testing completed by Payments key user, evidence attached."
+PAY-177,Change,Fix rounding of fees,Done,inese.upite@demopay.lv,liga.balode@demopay.lv,3/Nov/25 9:30 AM,,"Tested in QAS by business, screenshots attached."
+PAY-178,Change,Refactor invoice PDF,Done,maris.kalnina@demopay.lv,anna.berzina@demopay.lv,8/Dec/25 9:30 AM,,UAT passed – sign-off by Finance key user attached.
+PAY-179,Change,Update FX rate import,Done,dace.silina@demopay.lv,liga.balode@demopay.lv,10/Dec/25 9:30 AM,,"User acceptance testing completed by Payments key user, evidence attached."
+PAY-180,Emergency Change,Refactor invoice PDF,Done,zane.vitola@demopay.lv,anna.berzina@demopay.lv,,16/Dec/25 11:00 AM,"Tested in QAS by business, screenshots attached."

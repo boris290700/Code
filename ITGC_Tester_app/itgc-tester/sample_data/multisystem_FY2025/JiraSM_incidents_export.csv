@@ -1,0 +1,14 @@
+Issue key,Summary,Pipeline run ID,Created,Resolved,Status,Resolution notes
+OPS-2101,ADF failure pl_ingest_bank_statements,e55c2f78-d451-a0f5-a8b6-f0d8c235ebbe,14/Jan/25 6:30 AM,15/Jan/25 3:00 PM,Done,"Source file arrived late – pipeline rerun successfully, totals reconciled."
+OPS-2102,ADF failure pl_load_gl_postings,5ea6b313-b3ac-8394-e836-922165e6d3f2,3/Feb/25 6:30 AM,4/Feb/25 3:00 PM,Done,"Gateway timeout – run restarted, row counts reconciled with the source."
+OPS-2103,ADF failure pl_sync_customer_master,58439257-1eac-16f7-94a1-558dff8a0def,27/Feb/25 6:30 AM,28/Feb/25 3:00 PM,Done,"Expired service principal secret renewed; pipeline reprocessed for the day."
+OPS-2105,ADF failure pl_load_gl_postings,91831208-ec07-e114-acde-cc0967caf1ad,8/Apr/25 6:30 AM,9/Apr/25 3:00 PM,Done,"Gateway timeout – run restarted, row counts reconciled with the source."
+OPS-2106,ADF failure pl_sync_customer_master,e449f65b-6ffb-c48d-668a-f25ec3c7a59d,12/May/25 6:30 AM,,In Progress,"Expired service principal secret renewed; pipeline reprocessed for the day."
+OPS-2107,ADF failure pl_ingest_bank_statements,88804c75-2041-ba36-ad64-025c6af2377b,2/Jun/25 6:30 AM,3/Jun/25 3:00 PM,Done,"Source file arrived late – pipeline rerun successfully, totals reconciled."
+OPS-2108,ADF failure pl_load_gl_postings,0f91960a-343f-a49b-4679-2a994d84068d,30/Jun/25 6:30 AM,1/Jul/25 3:00 PM,Done,Closed - no action.
+OPS-2109,ADF failure pl_sync_customer_master,5e42cfa7-69b4-aedd-5007-a3b3fe2ddcad,21/Jul/25 6:30 AM,22/Jul/25 3:00 PM,Done,"Expired service principal secret renewed; pipeline reprocessed for the day."
+OPS-2111,ADF failure pl_load_gl_postings,c34cea61-5206-6a40-7aba-a0024475b7dc,4/Sep/25 6:30 AM,5/Sep/25 3:00 PM,Done,"Gateway timeout – run restarted, row counts reconciled with the source."
+OPS-2112,ADF failure pl_sync_customer_master,6598b3b9-e908-c4e1-6bda-41857d7ebfd4,6/Oct/25 6:30 AM,7/Oct/25 3:00 PM,Resolved,Rerun pending – waiting for the source system.
+OPS-2113,ADF failure pl_ingest_bank_statements,ad84e499-55cd-562f-6ca3-9fd82bf767d1,17/Nov/25 6:30 AM,18/Nov/25 3:00 PM,Done,"Source file arrived late – pipeline rerun successfully, totals reconciled."
+OPS-2114,ADF failure pl_load_gl_postings,58867c7a-cdf4-c84e-8072-55c5fc0ed475,9/Dec/25 6:30 AM,10/Dec/25 3:00 PM,Done,"Gateway timeout – run restarted, row counts reconciled with the source."
+OPS-2050,Password reset request,,3/Mar/25 10:00 AM,3/Mar/25 11:00 AM,Done,Password reset.

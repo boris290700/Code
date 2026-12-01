@@ -1,0 +1,120 @@
+Pull request ID,Title,Author,State,Destination branch,Created,Merged on,Merged by,Approved by
+1001,PAY-101 Fix rounding of fees,roberts.eglite@demopay.lv,MERGED,main,2025-01-07T10:00:00+00:00,2025-01-09T14:00:00+00:00,roberts.eglite@demopay.lv,inese.upite@demopay.lv
+1002,PAY-102 Refactor invoice PDF,inese.upite@demopay.lv,MERGED,main,2025-01-10T10:00:00+00:00,2025-01-12T14:00:00+00:00,maris.kalnina@demopay.lv,maris.kalnina@demopay.lv
+1003,Hotfix typo in invoice footer,maris.kalnina@demopay.lv,MERGED,main,2025-01-13T10:00:00+00:00,2025-01-15T14:00:00+00:00,maris.kalnina@demopay.lv,dace.silina@demopay.lv
+1004,PAY-104 Validate IBAN checksum,dace.silina@demopay.lv,MERGED,main,2025-01-16T10:00:00+00:00,2025-01-18T14:00:00+00:00,dace.silina@demopay.lv,zane.vitola@demopay.lv
+1005,PAY-105 Add SEPA export field,zane.vitola@demopay.lv,MERGED,main,2025-01-19T10:00:00+00:00,2025-01-21T14:00:00+00:00,roberts.eglite@demopay.lv,roberts.eglite@demopay.lv
+1006,PAY-106 Add SEPA export field,roberts.eglite@demopay.lv,MERGED,main,2025-01-22T10:00:00+00:00,2025-01-24T14:00:00+00:00,roberts.eglite@demopay.lv,inese.upite@demopay.lv
+1007,PAY-107 Update FX rate import,inese.upite@demopay.lv,MERGED,main,2025-01-04T10:00:00+00:00,2025-01-06T14:00:00+00:00,inese.upite@demopay.lv,maris.kalnina@demopay.lv
+1008,PAY-108 Validate IBAN checksum,maris.kalnina@demopay.lv,MERGED,main,2025-02-07T10:00:00+00:00,2025-02-09T14:00:00+00:00,dace.silina@demopay.lv,dace.silina@demopay.lv
+1009,PAY-109 Refactor invoice PDF,dace.silina@demopay.lv,MERGED,main,2025-02-10T10:00:00+00:00,2025-02-12T14:00:00+00:00,dace.silina@demopay.lv,zane.vitola@demopay.lv
+1010,PAY-110 Improve login audit trail,zane.vitola@demopay.lv,MERGED,main,2025-02-13T10:00:00+00:00,2025-02-15T14:00:00+00:00,zane.vitola@demopay.lv,roberts.eglite@demopay.lv
+1011,Update third-party dependencies,roberts.eglite@demopay.lv,MERGED,main,2025-02-16T10:00:00+00:00,2025-02-18T14:00:00+00:00,inese.upite@demopay.lv,inese.upite@demopay.lv
+1012,PAY-112 Refactor invoice PDF,inese.upite@demopay.lv,MERGED,main,2025-02-19T10:00:00+00:00,2025-02-21T14:00:00+00:00,inese.upite@demopay.lv,maris.kalnina@demopay.lv
+1013,PAY-113 Update FX rate import,maris.kalnina@demopay.lv,MERGED,main,2025-02-22T10:00:00+00:00,2025-02-24T14:00:00+00:00,maris.kalnina@demopay.lv,dace.silina@demopay.lv
+1014,PAY-114 Fix rounding of fees,dace.silina@demopay.lv,MERGED,main,2025-02-04T10:00:00+00:00,2025-02-06T14:00:00+00:00,zane.vitola@demopay.lv,zane.vitola@demopay.lv
+1015,PAY-115 Add SEPA export field,zane.vitola@demopay.lv,MERGED,main,2025-03-07T10:00:00+00:00,2025-03-09T14:00:00+00:00,zane.vitola@demopay.lv,roberts.eglite@demopay.lv
+1016,PAY-116 Update FX rate import,roberts.eglite@demopay.lv,MERGED,main,2025-03-10T10:00:00+00:00,2025-03-12T14:00:00+00:00,roberts.eglite@demopay.lv,inese.upite@demopay.lv
+1017,PAY-117 Refactor invoice PDF,inese.upite@demopay.lv,MERGED,main,2025-03-13T10:00:00+00:00,2025-03-15T14:00:00+00:00,maris.kalnina@demopay.lv,maris.kalnina@demopay.lv
+1018,PAY-118 Update FX rate import,maris.kalnina@demopay.lv,MERGED,main,2025-03-16T10:00:00+00:00,2025-03-18T14:00:00+00:00,maris.kalnina@demopay.lv,dace.silina@demopay.lv
+1019,PAY-999 Improve login audit trail,dace.silina@demopay.lv,MERGED,main,2025-03-19T10:00:00+00:00,2025-03-21T14:00:00+00:00,dace.silina@demopay.lv,zane.vitola@demopay.lv
+1020,PAY-120 Fix rounding of fees,zane.vitola@demopay.lv,MERGED,main,2025-03-22T10:00:00+00:00,2025-03-24T14:00:00+00:00,roberts.eglite@demopay.lv,roberts.eglite@demopay.lv
+1021,PAY-121 Speed up statement load,roberts.eglite@demopay.lv,MERGED,main,2025-03-04T10:00:00+00:00,2025-03-06T14:00:00+00:00,roberts.eglite@demopay.lv,inese.upite@demopay.lv
+1022,PAY-122 Refactor invoice PDF,inese.upite@demopay.lv,MERGED,main,2025-04-07T10:00:00+00:00,2025-04-09T14:00:00+00:00,inese.upite@demopay.lv,maris.kalnina@demopay.lv
+1023,PAY-123 Fix rounding of fees,maris.kalnina@demopay.lv,MERGED,main,2025-04-10T10:00:00+00:00,2025-04-12T14:00:00+00:00,dace.silina@demopay.lv,dace.silina@demopay.lv
+1024,PAY-124 Fix rounding of fees,dace.silina@demopay.lv,MERGED,main,2025-04-13T10:00:00+00:00,2025-04-15T14:00:00+00:00,dace.silina@demopay.lv,zane.vitola@demopay.lv
+1025,PAY-125 Improve login audit trail,zane.vitola@demopay.lv,MERGED,main,2025-04-16T10:00:00+00:00,2025-04-18T14:00:00+00:00,zane.vitola@demopay.lv,roberts.eglite@demopay.lv
+1026,PAY-126 Speed up statement load,roberts.eglite@demopay.lv,MERGED,main,2025-04-19T10:00:00+00:00,2025-04-21T14:00:00+00:00,inese.upite@demopay.lv,inese.upite@demopay.lv
+1027,PAY-127 Speed up statement load,inese.upite@demopay.lv,MERGED,main,2025-04-22T10:00:00+00:00,2025-04-24T14:00:00+00:00,inese.upite@demopay.lv,maris.kalnina@demopay.lv
+1028,PAY-128 Speed up statement load,maris.kalnina@demopay.lv,MERGED,main,2025-04-04T10:00:00+00:00,2025-04-06T14:00:00+00:00,maris.kalnina@demopay.lv,dace.silina@demopay.lv
+1029,PAY-129 Add SEPA export field,dace.silina@demopay.lv,MERGED,main,2025-05-07T10:00:00+00:00,2025-05-09T14:00:00+00:00,zane.vitola@demopay.lv,zane.vitola@demopay.lv
+1030,PAY-130 Speed up statement load,zane.vitola@demopay.lv,MERGED,main,2025-05-10T10:00:00+00:00,2025-05-12T14:00:00+00:00,zane.vitola@demopay.lv,roberts.eglite@demopay.lv
+1031,PAY-131 Improve login audit trail,roberts.eglite@demopay.lv,MERGED,main,2025-05-13T10:00:00+00:00,2025-05-15T14:00:00+00:00,roberts.eglite@demopay.lv,inese.upite@demopay.lv
+1032,PAY-132 Fix rounding of fees,inese.upite@demopay.lv,MERGED,main,2025-05-16T10:00:00+00:00,2025-05-18T14:00:00+00:00,maris.kalnina@demopay.lv,maris.kalnina@demopay.lv
+1033,PAY-133 Fix rounding of fees,maris.kalnina@demopay.lv,MERGED,main,2025-05-19T10:00:00+00:00,2025-05-21T14:00:00+00:00,maris.kalnina@demopay.lv,dace.silina@demopay.lv
+1034,PAY-134 Validate IBAN checksum,dace.silina@demopay.lv,MERGED,main,2025-05-22T10:00:00+00:00,2025-05-24T14:00:00+00:00,dace.silina@demopay.lv,zane.vitola@demopay.lv
+1035,PAY-135 Refactor invoice PDF,zane.vitola@demopay.lv,MERGED,main,2025-05-04T10:00:00+00:00,2025-05-06T14:00:00+00:00,roberts.eglite@demopay.lv,roberts.eglite@demopay.lv
+1036,PAY-136 Speed up statement load,roberts.eglite@demopay.lv,MERGED,main,2025-06-07T10:00:00+00:00,2025-06-09T14:00:00+00:00,roberts.eglite@demopay.lv,inese.upite@demopay.lv
+1037,PAY-137 Update FX rate import,inese.upite@demopay.lv,MERGED,main,2025-06-10T10:00:00+00:00,2025-06-12T14:00:00+00:00,inese.upite@demopay.lv,maris.kalnina@demopay.lv
+1038,PAY-138 Speed up statement load,maris.kalnina@demopay.lv,MERGED,main,2025-06-13T10:00:00+00:00,2025-06-15T14:00:00+00:00,dace.silina@demopay.lv,dace.silina@demopay.lv
+1039,PAY-139 Improve login audit trail,dace.silina@demopay.lv,MERGED,main,2025-06-16T10:00:00+00:00,2025-06-18T14:00:00+00:00,dace.silina@demopay.lv,zane.vitola@demopay.lv
+1040,PAY-140 Fix rounding of fees,zane.vitola@demopay.lv,MERGED,main,2025-06-19T10:00:00+00:00,2025-06-21T14:00:00+00:00,zane.vitola@demopay.lv,roberts.eglite@demopay.lv
+1041,PAY-141 Fix rounding of fees,roberts.eglite@demopay.lv,MERGED,main,2025-06-22T10:00:00+00:00,2025-06-24T14:00:00+00:00,inese.upite@demopay.lv,inese.upite@demopay.lv
+1042,PAY-142 Speed up statement load,inese.upite@demopay.lv,MERGED,main,2025-06-04T10:00:00+00:00,2025-06-06T14:00:00+00:00,inese.upite@demopay.lv,maris.kalnina@demopay.lv
+1043,PAY-143 Refactor invoice PDF,maris.kalnina@demopay.lv,MERGED,main,2025-07-07T10:00:00+00:00,2025-07-09T14:00:00+00:00,maris.kalnina@demopay.lv,dace.silina@demopay.lv
+1044,PAY-144 Speed up statement load,dace.silina@demopay.lv,MERGED,main,2025-07-10T10:00:00+00:00,2025-07-12T14:00:00+00:00,zane.vitola@demopay.lv,zane.vitola@demopay.lv
+1045,PAY-145 Update FX rate import,zane.vitola@demopay.lv,MERGED,main,2025-07-13T10:00:00+00:00,2025-07-15T14:00:00+00:00,zane.vitola@demopay.lv,roberts.eglite@demopay.lv
+1046,PAY-146 Refactor invoice PDF,roberts.eglite@demopay.lv,MERGED,main,2025-07-16T10:00:00+00:00,2025-07-18T14:00:00+00:00,roberts.eglite@demopay.lv,inese.upite@demopay.lv
+1047,PAY-147 Validate IBAN checksum,inese.upite@demopay.lv,MERGED,main,2025-07-19T10:00:00+00:00,2025-07-21T14:00:00+00:00,maris.kalnina@demopay.lv,maris.kalnina@demopay.lv
+1048,PAY-148 Validate IBAN checksum,maris.kalnina@demopay.lv,MERGED,main,2025-07-22T10:00:00+00:00,2025-07-24T14:00:00+00:00,maris.kalnina@demopay.lv,dace.silina@demopay.lv
+1049,PAY-149 Add SEPA export field,dace.silina@demopay.lv,MERGED,main,2025-07-04T10:00:00+00:00,2025-07-06T14:00:00+00:00,dace.silina@demopay.lv,zane.vitola@demopay.lv
+1050,PAY-150 Update FX rate import,zane.vitola@demopay.lv,MERGED,main,2025-08-07T10:00:00+00:00,2025-08-09T14:00:00+00:00,roberts.eglite@demopay.lv,roberts.eglite@demopay.lv
+1051,PAY-151 Refactor invoice PDF,roberts.eglite@demopay.lv,MERGED,main,2025-08-10T10:00:00+00:00,2025-08-12T14:00:00+00:00,roberts.eglite@demopay.lv,inese.upite@demopay.lv
+1052,PAY-152 Update FX rate import,inese.upite@demopay.lv,MERGED,main,2025-08-13T10:00:00+00:00,2025-08-15T14:00:00+00:00,inese.upite@demopay.lv,maris.kalnina@demopay.lv
+1053,PAY-153 Update FX rate import,maris.kalnina@demopay.lv,MERGED,main,2025-08-16T10:00:00+00:00,2025-08-18T14:00:00+00:00,dace.silina@demopay.lv,dace.silina@demopay.lv
+1054,PAY-154 Update FX rate import,dace.silina@demopay.lv,MERGED,main,2025-08-19T10:00:00+00:00,2025-08-21T14:00:00+00:00,dace.silina@demopay.lv,zane.vitola@demopay.lv
+1055,PAY-155 Validate IBAN checksum,zane.vitola@demopay.lv,MERGED,main,2025-08-22T10:00:00+00:00,2025-08-24T14:00:00+00:00,zane.vitola@demopay.lv,roberts.eglite@demopay.lv
+1056,PAY-156 Add SEPA export field,roberts.eglite@demopay.lv,MERGED,main,2025-08-04T10:00:00+00:00,2025-08-06T14:00:00+00:00,inese.upite@demopay.lv,inese.upite@demopay.lv
+1057,PAY-157 Add SEPA export field,inese.upite@demopay.lv,MERGED,main,2025-09-07T10:00:00+00:00,2025-09-09T14:00:00+00:00,inese.upite@demopay.lv,maris.kalnina@demopay.lv
+1058,PAY-158 Refactor invoice PDF,maris.kalnina@demopay.lv,MERGED,main,2025-09-10T10:00:00+00:00,2025-09-12T14:00:00+00:00,maris.kalnina@demopay.lv,
+1059,PAY-159 Improve login audit trail,dace.silina@demopay.lv,MERGED,main,2025-09-13T10:00:00+00:00,2025-09-15T14:00:00+00:00,zane.vitola@demopay.lv,zane.vitola@demopay.lv
+1060,PAY-160 Improve login audit trail,zane.vitola@demopay.lv,MERGED,main,2025-09-16T10:00:00+00:00,2025-09-18T14:00:00+00:00,zane.vitola@demopay.lv,roberts.eglite@demopay.lv
+1061,PAY-161 Refactor invoice PDF,roberts.eglite@demopay.lv,MERGED,main,2025-09-19T10:00:00+00:00,2025-09-21T14:00:00+00:00,roberts.eglite@demopay.lv,inese.upite@demopay.lv
+1062,PAY-162 Validate IBAN checksum,inese.upite@demopay.lv,MERGED,main,2025-09-22T10:00:00+00:00,2025-09-24T14:00:00+00:00,maris.kalnina@demopay.lv,maris.kalnina@demopay.lv
+1063,PAY-163 Validate IBAN checksum,maris.kalnina@demopay.lv,MERGED,main,2025-09-04T10:00:00+00:00,2025-09-06T14:00:00+00:00,maris.kalnina@demopay.lv,dace.silina@demopay.lv
+1064,PAY-164 Refactor invoice PDF,dace.silina@demopay.lv,MERGED,main,2025-10-07T10:00:00+00:00,2025-10-09T14:00:00+00:00,dace.silina@demopay.lv,dace.silina@demopay.lv
+1065,PAY-165 Fix rounding of fees,zane.vitola@demopay.lv,MERGED,main,2025-10-10T10:00:00+00:00,2025-10-12T14:00:00+00:00,roberts.eglite@demopay.lv,roberts.eglite@demopay.lv
+1066,PAY-166 Update FX rate import,roberts.eglite@demopay.lv,MERGED,main,2025-10-13T10:00:00+00:00,2025-10-15T14:00:00+00:00,roberts.eglite@demopay.lv,inese.upite@demopay.lv
+1067,PAY-167 Validate IBAN checksum,inese.upite@demopay.lv,MERGED,main,2025-10-16T10:00:00+00:00,2025-10-18T14:00:00+00:00,inese.upite@demopay.lv,maris.kalnina@demopay.lv
+1068,PAY-168 Add SEPA export field,maris.kalnina@demopay.lv,MERGED,main,2025-10-19T10:00:00+00:00,2025-10-21T14:00:00+00:00,dace.silina@demopay.lv,dace.silina@demopay.lv
+1069,PAY-169 Add SEPA export field,dace.silina@demopay.lv,MERGED,main,2025-10-22T10:00:00+00:00,2025-10-24T14:00:00+00:00,dace.silina@demopay.lv,zane.vitola@demopay.lv
+1070,PAY-170 Update FX rate import,zane.vitola@demopay.lv,MERGED,main,2025-10-04T10:00:00+00:00,2025-10-06T14:00:00+00:00,bitbucket-pipelines,
+1071,PAY-171 Validate IBAN checksum,roberts.eglite@demopay.lv,MERGED,main,2025-11-07T10:00:00+00:00,2025-11-09T14:00:00+00:00,inese.upite@demopay.lv,inese.upite@demopay.lv
+1072,PAY-172 Update FX rate import,inese.upite@demopay.lv,MERGED,main,2025-11-10T10:00:00+00:00,2025-11-12T14:00:00+00:00,inese.upite@demopay.lv,maris.kalnina@demopay.lv
+1073,PAY-173 Improve login audit trail,maris.kalnina@demopay.lv,MERGED,main,2025-11-13T10:00:00+00:00,2025-11-15T14:00:00+00:00,maris.kalnina@demopay.lv,dace.silina@demopay.lv
+1074,PAY-174 Validate IBAN checksum,dace.silina@demopay.lv,MERGED,main,2025-11-16T10:00:00+00:00,2025-11-18T14:00:00+00:00,zane.vitola@demopay.lv,zane.vitola@demopay.lv
+1075,PAY-175 Improve login audit trail,zane.vitola@demopay.lv,MERGED,main,2025-11-19T10:00:00+00:00,2025-11-21T14:00:00+00:00,zane.vitola@demopay.lv,roberts.eglite@demopay.lv
+1076,PAY-176 Validate IBAN checksum,roberts.eglite@demopay.lv,MERGED,main,2025-11-22T10:00:00+00:00,2025-11-24T14:00:00+00:00,roberts.eglite@demopay.lv,inese.upite@demopay.lv
+1077,PAY-177 Fix rounding of fees,inese.upite@demopay.lv,MERGED,main,2025-11-04T10:00:00+00:00,2025-11-06T14:00:00+00:00,maris.kalnina@demopay.lv,maris.kalnina@demopay.lv
+1078,PAY-178 Refactor invoice PDF,maris.kalnina@demopay.lv,MERGED,main,2025-12-07T10:00:00+00:00,2025-12-09T14:00:00+00:00,maris.kalnina@demopay.lv,dace.silina@demopay.lv
+1079,PAY-179 Update FX rate import,dace.silina@demopay.lv,MERGED,main,2025-12-10T10:00:00+00:00,2025-12-12T14:00:00+00:00,dace.silina@demopay.lv,zane.vitola@demopay.lv
+1080,PAY-180 Refactor invoice PDF,zane.vitola@demopay.lv,MERGED,main,2025-12-13T10:00:00+00:00,2025-12-15T14:00:00+00:00,roberts.eglite@demopay.lv,roberts.eglite@demopay.lv
+2001,PAY-501 Validate IBAN checksum,roberts.eglite@demopay.lv,MERGED,develop,2025-02-04T10:00:00+00:00,2025-02-06T14:00:00+00:00,inese.upite@demopay.lv,inese.upite@demopay.lv
+2002,PAY-502 Improve login audit trail,inese.upite@demopay.lv,MERGED,develop,2025-03-05T10:00:00+00:00,2025-03-07T14:00:00+00:00,inese.upite@demopay.lv,maris.kalnina@demopay.lv
+2003,PAY-503 Improve login audit trail,maris.kalnina@demopay.lv,MERGED,develop,2025-04-06T10:00:00+00:00,2025-04-08T14:00:00+00:00,maris.kalnina@demopay.lv,dace.silina@demopay.lv
+2004,PAY-504 Fix rounding of fees,dace.silina@demopay.lv,MERGED,develop,2025-05-07T10:00:00+00:00,2025-05-09T14:00:00+00:00,zane.vitola@demopay.lv,zane.vitola@demopay.lv
+2005,PAY-505 Validate IBAN checksum,zane.vitola@demopay.lv,MERGED,develop,2025-06-08T10:00:00+00:00,2025-06-10T14:00:00+00:00,zane.vitola@demopay.lv,roberts.eglite@demopay.lv
+2006,PAY-506 Update FX rate import,roberts.eglite@demopay.lv,MERGED,develop,2025-07-09T10:00:00+00:00,2025-07-11T14:00:00+00:00,roberts.eglite@demopay.lv,inese.upite@demopay.lv
+2007,PAY-507 Add SEPA export field,inese.upite@demopay.lv,MERGED,develop,2025-08-10T10:00:00+00:00,2025-08-12T14:00:00+00:00,maris.kalnina@demopay.lv,maris.kalnina@demopay.lv
+2008,PAY-508 Update FX rate import,maris.kalnina@demopay.lv,MERGED,develop,2025-09-11T10:00:00+00:00,2025-09-13T14:00:00+00:00,maris.kalnina@demopay.lv,dace.silina@demopay.lv
+2009,PAY-509 Validate IBAN checksum,dace.silina@demopay.lv,MERGED,develop,2025-10-12T10:00:00+00:00,2025-10-14T14:00:00+00:00,dace.silina@demopay.lv,zane.vitola@demopay.lv
+2010,PAY-510 Fix rounding of fees,zane.vitola@demopay.lv,MERGED,develop,2025-11-13T10:00:00+00:00,2025-11-15T14:00:00+00:00,roberts.eglite@demopay.lv,roberts.eglite@demopay.lv
+2011,PAY-511 Refactor invoice PDF,roberts.eglite@demopay.lv,MERGED,develop,2025-12-14T10:00:00+00:00,2025-12-16T14:00:00+00:00,roberts.eglite@demopay.lv,inese.upite@demopay.lv
+2012,PAY-512 Fix rounding of fees,inese.upite@demopay.lv,MERGED,develop,2025-01-15T10:00:00+00:00,2025-01-17T14:00:00+00:00,inese.upite@demopay.lv,maris.kalnina@demopay.lv
+2013,PAY-513 Fix rounding of fees,maris.kalnina@demopay.lv,MERGED,develop,2025-02-16T10:00:00+00:00,2025-02-18T14:00:00+00:00,dace.silina@demopay.lv,dace.silina@demopay.lv
+2014,PAY-514 Validate IBAN checksum,dace.silina@demopay.lv,MERGED,develop,2025-03-17T10:00:00+00:00,2025-03-19T14:00:00+00:00,dace.silina@demopay.lv,zane.vitola@demopay.lv
+2015,PAY-515 Validate IBAN checksum,zane.vitola@demopay.lv,MERGED,develop,2025-04-18T10:00:00+00:00,2025-04-20T14:00:00+00:00,zane.vitola@demopay.lv,roberts.eglite@demopay.lv
+2016,PAY-516 Refactor invoice PDF,roberts.eglite@demopay.lv,MERGED,develop,2025-05-19T10:00:00+00:00,2025-05-21T14:00:00+00:00,inese.upite@demopay.lv,inese.upite@demopay.lv
+2017,PAY-517 Update FX rate import,inese.upite@demopay.lv,MERGED,develop,2025-06-20T10:00:00+00:00,2025-06-22T14:00:00+00:00,inese.upite@demopay.lv,maris.kalnina@demopay.lv
+2018,PAY-518 Add SEPA export field,maris.kalnina@demopay.lv,MERGED,develop,2025-07-21T10:00:00+00:00,2025-07-23T14:00:00+00:00,maris.kalnina@demopay.lv,dace.silina@demopay.lv
+2019,PAY-519 Update FX rate import,dace.silina@demopay.lv,MERGED,develop,2025-08-22T10:00:00+00:00,2025-08-24T14:00:00+00:00,zane.vitola@demopay.lv,zane.vitola@demopay.lv
+2020,PAY-520 Add SEPA export field,zane.vitola@demopay.lv,MERGED,develop,2025-09-23T10:00:00+00:00,2025-09-25T14:00:00+00:00,zane.vitola@demopay.lv,roberts.eglite@demopay.lv
+3001,PAY-601 Refactor invoice PDF,roberts.eglite@demopay.lv,DECLINED,main,2025-06-01T10:00:00+00:00,,,inese.upite@demopay.lv
+3002,PAY-602 Fix rounding of fees,inese.upite@demopay.lv,DECLINED,main,2025-06-01T10:00:00+00:00,,,maris.kalnina@demopay.lv
+3003,PAY-603 Improve login audit trail,maris.kalnina@demopay.lv,DECLINED,main,2025-06-01T10:00:00+00:00,,,dace.silina@demopay.lv
+3004,PAY-604 Speed up statement load,dace.silina@demopay.lv,DECLINED,main,2025-06-01T10:00:00+00:00,,,zane.vitola@demopay.lv
+3005,PAY-605 Speed up statement load,zane.vitola@demopay.lv,DECLINED,main,2025-06-01T10:00:00+00:00,,,roberts.eglite@demopay.lv
+3006,PAY-606 Refactor invoice PDF,roberts.eglite@demopay.lv,DECLINED,main,2025-06-01T10:00:00+00:00,,,inese.upite@demopay.lv
+3007,PAY-607 Add SEPA export field,inese.upite@demopay.lv,DECLINED,main,2025-06-01T10:00:00+00:00,,,maris.kalnina@demopay.lv
+3008,PAY-608 Fix rounding of fees,maris.kalnina@demopay.lv,DECLINED,main,2025-06-01T10:00:00+00:00,,,dace.silina@demopay.lv
+3101,PAY-701 Validate IBAN checksum,roberts.eglite@demopay.lv,OPEN,main,2025-06-01T10:00:00+00:00,,,inese.upite@demopay.lv
+3102,PAY-702 Refactor invoice PDF,inese.upite@demopay.lv,OPEN,main,2025-06-01T10:00:00+00:00,,,maris.kalnina@demopay.lv
+3103,PAY-703 Fix rounding of fees,maris.kalnina@demopay.lv,OPEN,main,2025-06-01T10:00:00+00:00,,,dace.silina@demopay.lv
+3104,PAY-704 Validate IBAN checksum,dace.silina@demopay.lv,OPEN,main,2025-06-01T10:00:00+00:00,,,zane.vitola@demopay.lv
+3105,PAY-705 Improve login audit trail,zane.vitola@demopay.lv,OPEN,main,2025-06-01T10:00:00+00:00,,,roberts.eglite@demopay.lv
+900,PAY-800 Refactor invoice PDF,zane.vitola@demopay.lv,MERGED,main,2024-11-30T10:00:00+00:00,2024-12-02T14:00:00+00:00,roberts.eglite@demopay.lv,roberts.eglite@demopay.lv
+901,PAY-801 Improve login audit trail,roberts.eglite@demopay.lv,MERGED,main,2024-12-03T10:00:00+00:00,2024-12-05T14:00:00+00:00,roberts.eglite@demopay.lv,inese.upite@demopay.lv
+902,PAY-802 Refactor invoice PDF,inese.upite@demopay.lv,MERGED,main,2024-12-06T10:00:00+00:00,2024-12-08T14:00:00+00:00,inese.upite@demopay.lv,maris.kalnina@demopay.lv
+903,PAY-803 Validate IBAN checksum,maris.kalnina@demopay.lv,MERGED,main,2024-12-09T10:00:00+00:00,2024-12-11T14:00:00+00:00,dace.silina@demopay.lv,dace.silina@demopay.lv
+904,PAY-804 Update FX rate import,dace.silina@demopay.lv,MERGED,main,2024-12-12T10:00:00+00:00,2024-12-14T14:00:00+00:00,dace.silina@demopay.lv,zane.vitola@demopay.lv
+905,PAY-805 Fix rounding of fees,zane.vitola@demopay.lv,MERGED,main,2024-12-15T10:00:00+00:00,2024-12-17T14:00:00+00:00,zane.vitola@demopay.lv,roberts.eglite@demopay.lv

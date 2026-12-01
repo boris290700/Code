@@ -34,7 +34,13 @@ const WORKPAPER = (() => {
   // Builds all sheets for one control. "ctx" contains everything needed: the run results,
   // the settings, the auditor's decisions, the data checks, the mapping facts and the files.
   function build(control, ctx) {
-    const { run, settings: S, decisions = {}, checks = [], mapped = {}, files = [], auditor = '' } = ctx;
+    const { run, settings: S, decisions = {}, checks = [], mapped = {}, files = [], images = [], auditor = '' } = ctx;
+    // The AI judgement proposal of an item, in one line (shown next to – never instead of – the decision).
+    const aiText = d => d?.ai ? `${d.ai.proposal} – ${d.ai.rationale}${d.ai.missing ? ` Missing: ${d.ai.missing}` : ''}${d.ai.image ? ` [screenshot ${d.ai.image}]` : ''} (${d.ai.model}, ${d.ai.at})${d.aiAccepted ? ' – accepted by the auditor' : ''}` : '';
+    // Screenshots / files the auditor attached to an item on the Review screen (name + fingerprint).
+    const attached = d => (d?.evidence || []).map(e => `${e.name} [sha256 ${String(e.sha256 || '').slice(0, 16)}…]`).join('\n');
+    // Written guidance for resolving the flagged attributes of an item (from the control catalogue).
+    const guidance = it => it.attributes.filter(a => a.result !== 'PASS' && a.result !== 'N/A').map(a => { const g = def.attributes.find(x => x.id === a.id)?.guide; return g ? `${a.id}. ${g}` : ''; }).filter(Boolean).join('\n');
     const I = ctx.ITGC, X = ctx.XLSX_LITE, col = X.colName;
     const def = I.CONTROLS[control], cfg = S.controls[control], wp = { ...cfg.wp };
     // Only the items (population members) of this control.
@@ -66,7 +72,7 @@ const WORKPAPER = (() => {
     // Data columns to show (a column that only repeats the record ID is left out).
     const dataCols = items.length ? Object.keys(items[0].data || {}).filter(k => !items.every(i => String(i.data[k] ?? '') === i.record_id)) : [];
     const attrs = def.attributes;
-    const ttHead = ['Ref', 'Record ID', ...dataCols, ...attrs.map(a => a.id), 'Tool result', 'Tool details (what was checked)', 'Auditor decision', 'Auditor comment / manual testing', 'Decided by / on', 'Evidence ref'];
+    const ttHead = ['Ref', 'Record ID', ...dataCols, ...attrs.map(a => a.id), 'Tool result', 'Tool details (what was checked)', 'Auditor decision', 'Auditor comment / manual testing', 'Decided by / on', 'AI proposal (not a decision)', 'Evidence ref'];
     const tt = head(`${prefix}.4`, 'Testing table');
     // Legend above the table: what each attribute letter means.
     tt.push([C('Attributes tested', 'boldplain')]);
@@ -87,13 +93,13 @@ const WORKPAPER = (() => {
         C(it.result, resStyle(it.result)),
         C(it.attributes.map(a => `${a.id}. ${a.detail}`).join('\n'), 'text'),
         C(d.decision || '', it.result === 'PASS' ? 'text' : 'input'),
-        C(d.comment || '', 'input'), C(d.decision ? `${d.by || ''} ${d.at || ''}`.trim() : '', 'input'), C('', 'input')]);
+        C(d.comment || '', 'input'), C(d.decision ? `${d.by || ''} ${d.at || ''}`.trim() : '', 'input'), C(aiText(d), 'text'), C(attached(d), 'input')]);
     }
     const ttLast = Math.max(ttHeaderRow + 1, tt.length);
     // Helper: the Excel range of one testing-table column, used in the leadsheet formulas.
     const rng = c => `${qs(names.tt)}!$${col(c)}$${ttHeaderRow + 1}:$${col(c)}$${ttLast}`;
     // Column widths; then the sheet is added with frozen header, filter and the decision dropdown.
-    const ttWidths = [6, 14, ...dataCols.map(k => Math.min(32, Math.max(10, k.length + 3, ...items.slice(0, 200).map(i => String(i.data[k] ?? '').length + 3)))), ...attrs.map(() => 6), 13, 62, 22, 36, 18, 12];
+    const ttWidths = [6, 14, ...dataCols.map(k => Math.min(32, Math.max(10, k.length + 3, ...items.slice(0, 200).map(i => String(i.data[k] ?? '').length + 3)))), ...attrs.map(() => 6), 13, 62, 22, 36, 18, 40, 22];
     sheets.push({ key: 'tt', name: names.tt, rows: tt, widths: ttWidths, merges: mergeHead(ttHead.length), freeze: `C${ttHeaderRow + 1}`, filter: `A${ttHeaderRow}:${col(ttHead.length - 1)}${ttLast}`, validations: [{ sqref: `${col(decCol)}${ttHeaderRow + 1}:${col(decCol)}${ttLast}`, list: DECISIONS }], tab: 'FF1F4E79', protect: true });
 
     // EXCEPTIONS SHEET: every item flagged EXCEPTION, REVIEW or NOT TESTED. The decision and comment columns
@@ -106,18 +112,18 @@ const WORKPAPER = (() => {
     ex.push([C(`${flagged.length} item(s) flagged by the tool: ${flagged.filter(i => i.result === 'EXCEPTION').length} EXCEPTION, ${flagged.filter(i => i.result === 'REVIEW').length} REVIEW${nNT ? `, ${nNT} NOT TESTED (test manually)` : ''}. Record the decision in the Testing table (it is linked here). Complete root cause and impact for confirmed exceptions.`, 'noteline')]);
     ex.push([]);
     const exHeaderRow = ex.length + 1;
-    ex.push(['Ref', 'Record ID', 'Tool result', 'Attribute(s) not met', 'Details', 'Auditor decision', 'Auditor comment', 'Root cause (per control owner)', 'Impact / compensating control', 'Deficiency ref'].map(h => C(h, 'th')));
+    ex.push(['Ref', 'Record ID', 'Tool result', 'Attribute(s) not met', 'Details', 'Guidance for the auditor', 'AI proposal (not a decision)', 'Auditor decision', 'Auditor comment', 'Root cause (per control owner)', 'Impact / compensating control', 'Deficiency ref'].map(h => C(h, 'th')));
     for (const it of flagged) {
       const r = ttRowOf[it.ref], d = decisions[control + '|' + it.record_id] || {};
       ex.push([C(it.ref, 'center'), C(it.record_id, 'bold'), C(it.result, resStyle(it.result)),
         C(it.attributes.filter(a => a.result === it.result).map(a => `${a.id}. ${a.name}`).join('\n'), 'text'),
-        C(it.reason, 'text'),
+        C(it.reason, 'text'), C(guidance(it), 'text'), C(aiText(d), 'text'),
         { v: d.decision || '', f: `IF(${qs(names.tt)}!${col(decCol)}${r}="","",${qs(names.tt)}!${col(decCol)}${r})`, s: 'text' },
         { v: d.comment || '', f: `IF(${qs(names.tt)}!${col(comCol)}${r}="","",${qs(names.tt)}!${col(comCol)}${r})`, s: 'text' },
         C('', 'input'), C('', 'input'), C('', 'input')]);
     }
     if (!flagged.length) ex.push([C('No exceptions or review items.', 'note')]);
-    sheets.push({ key: 'exc', name: names.exc, rows: ex, widths: [6, 14, 11, 30, 60, 22, 30, 30, 30, 12], merges: mergeHead(10), freeze: `A${exHeaderRow + 1}`, filter: flagged.length ? `A${exHeaderRow}:J${exHeaderRow + flagged.length}` : null, tab: 'FFB42318' });
+    sheets.push({ key: 'exc', name: names.exc, rows: ex, widths: [6, 14, 11, 30, 60, 44, 36, 22, 30, 30, 30, 12], merges: mergeHead(12), freeze: `A${exHeaderRow + 1}`, filter: flagged.length ? `A${exHeaderRow}:L${exHeaderRow + flagged.length}` : null, tab: 'FFB42318' });
 
     // POPULATION SHEET: first the derivation (records in the extract, minus those outside the
     // period / out of scope / duplicates = population tested), then every population item with
@@ -183,6 +189,21 @@ const WORKPAPER = (() => {
       caMerges.push(`B${ca.length}:F${ca.length}`); caVal.push({ sqref: `B${ca.length}`, list: ['Yes', 'No', 'Pending'] });
       ca.push([]);
     });
+    // SCREENSHOTS used as evidence (C7, or attached to items on the Review screen). A screenshot is
+    // not a system extract, so its reliability is documented separately: who took it, when, whether
+    // the auditor observed it being taken, and what system and date it shows.
+    const shotNames = new Set([...(control === 'C7' ? (run.screenshots || []).map(x => x.name) : []), ...items.flatMap(it => (decisions[control + '|' + it.record_id]?.evidence || []).map(e => e.name))]);
+    if (shotNames.size) {
+      ca.push([C(`${ents.length + 1}. Screenshots used as evidence`, 'h2')]); caMerges.push(`A${ca.length}:F${ca.length}`);
+      ca.push([C('Screenshots are not system extracts. For each one record who took it and when, and whether the auditor observed it. The vision-model reading (system / date shown) is a proposal to confirm.', 'note')]); caMerges.push(`A${ca.length}:F${ca.length}`); caH[ca.length - 1] = 28;
+      ca.push([C('File', 'th'), C('SHA-256 · system and date shown (AI reading, to confirm)', 'th'), C('Taken by', 'th'), C('Date taken', 'th'), C('Observed by auditor?', 'th'), C('Comment', 'th')]);
+      for (const nme of shotNames) {
+        const sh = (run.screenshots || []).find(x => x.name === nme) || {}, img = images.find(x => x.name === nme) || {};
+        ca.push([C(nme, 'text'), C(`SHA-256 ${sh.sha256 || img.sha256 || '(not recorded)'}${sh.read ? ` · system: ${sh.system || '(not seen)'} · date: ${sh.date_shown || '(not seen)'}` : ''}${sh.error ? ` · ${sh.error}` : ''}`, 'text'), C('', 'inputc'), C('', 'inputc'), C('', 'inputc'), C('', 'input')]);
+        caVal.push({ sqref: `E${ca.length}`, list: ['Yes – observed', 'Yes – taken by auditor', 'No – provided by client'] });
+      }
+      ca.push([]);
+    }
     sheets.push({ key: 'ca', name: names.ca, rows: ca, widths: [34, 70, 14, 16, 12, 34], merges: [...mergeHead(6), ...caMerges], validations: caVal, heights: caH, gridlines: false });
 
     // LEADSHEET: the summary page a reviewer reads first. Sections:
@@ -195,15 +216,18 @@ const WORKPAPER = (() => {
     const sec = t => { L.push([C(t, 'h2'), C('', 'h2'), C('', 'h2'), C('', 'h2'), C('', 'h2'), C('', 'h2'), C('', 'h2'), C('', 'h2')]); LM.push(`A${L.length}:H${L.length}`); };
     const kv = (k, v, s = 'text') => { L.push([C(k, 'label'), C('', 'label'), C(v, s), C('', s), C('', s), C('', s), C('', s), C('', s)]); LH[L.length - 1] = Math.max(est(v, 88), est(k, 38)); LM.push(`A${L.length}:B${L.length}`, `C${L.length}:H${L.length}`); };
     sec('1. Control information');
-    kv('Control ID (client RCM)', wp.ref || control); kv('Control name', cfg.name || def.name); kv('Process / area', def.area);
+    kv('Control ID (client RCM)', wp.ref || control); kv('Control name', cfg.name || def.name); kv('Process / area', def.area); kv('IT process', def.process || ''); kv('Audit judgement required', def.judgement || '');
     kv('Control description', wp.description || def.description); kv('Control objective', def.objective); kv('Risk addressed', wp.risk || def.risk);
     kv('Control owner', wp.owner || '', wp.owner ? 'text' : 'input'); kv('Frequency', wp.frequency); kv('Control type / nature', `${wp.type} / ${wp.nature}`);
     kv('Key control', wp.key); kv('System / application', S.engagement?.system || '');
+    kv('Platform profile (parameters preset)', `Identity: ${I.PLATFORMS.identity[S.platform?.identity]?.label || '–'} · Change: ${I.PLATFORMS.change[S.platform?.change]?.label || '–'}`);
     L.push([]); sec('2. Test objective and approach');
     kv('Objective', `To test whether the control operated effectively throughout the period ${S.period.start} to ${S.period.end}.`);
     kv('Nature of test', 'Test of operating effectiveness by inspection, performed on 100% of the population with automated data analytics (ITGC Tester). Items flagged by the tool were investigated by the auditor.');
     kv('Sampling', 'Not applicable – the whole population was tested.');
     kv('Reliance on IPE', `The population and the evidence are system extracts. Their completeness and accuracy are documented in ${names.ca} (${prefix}.2).`);
+    if (control === 'C7') kv('Screenshot reading', S.ai.vision ? `Local vision model ${S.ai.provider} / ${S.ai.vision_model}, ${S.ai.runs} run(s). Values read only by the model are proposals: they are never passed without the auditor's confirmation ("Value seen"); the comparison with the requirement is a rule.` : 'Vision model not used – the auditor read the screenshots and recorded the value seen; the comparison with the requirement is a rule.');
+    if (S.ai.assist) kv('AI judgement proposals', `Flagged items could receive a proposal from the local model ${S.ai.model} (vision model ${S.ai.vision_model} with screenshots). Proposals are recorded next to the auditor's decision in ${names.tt}; they are not decisions.`);
     kv('Free-text assessment', S.ai.mode === 'llm' ? `Language model ${S.ai.provider} / ${S.ai.model}, ${S.ai.runs} run(s); disagreements, unsupported answers and answers contradicting the keyword rules sent to review.` : 'Keyword rules (see Parameters & log); texts without a known positive or negative wording, or with a negation, sent to review.');
     // Reliance on the tool: the tool is a research prototype, so its rules must be validated by
     // the engagement team before reliance – the usual requirement for audit data analytics.
@@ -294,10 +318,13 @@ const WORKPAPER = (() => {
     pa.push([C('Run log', 'h2'), C('', 'h2')]);
     for (const [k, v] of Object.entries(run.log || {})) pv(k, String(v));
     pa.push([]); pa.push([C('Control parameters', 'h2'), C('', 'h2')]);
-    for (const [k, v] of Object.entries(cfg)) if (k !== 'wp' && k !== 'enabled') pv(k, Array.isArray(v) ? v.join(', ') : v);
+    for (const [k, v] of Object.entries(cfg)) if (k !== 'wp' && k !== 'enabled' && k !== 'requirements') pv(k, Array.isArray(v) ? v.join(', ') : v);
     pv('Audit period', `${S.period.start} to ${S.period.end}`);
     pv('Date order for ambiguous dates', S.date_order);
     pv('Negation words (free text)', (S.negation_words || []).join(', '));
+    pv('Platform presets', `identity: ${S.platform?.identity || ''}, change: ${S.platform?.change || ''}`);
+    if (control === 'C4' || control === 'C5') pv('Deployments counted', `states: ${(S.deployments?.deployed_states || []).join(', ')}; production targets: ${(S.deployments?.production_targets || []).join(', ')} (used only if the export has these columns)`);
+    if (control === 'C7') for (const r of cfg.requirements || []) pv(`Requirement: ${r.setting}`, `${I.reqText(r)}${r.aliases?.length ? ` · also called: ${r.aliases.join(', ')}` : ''}`);
     pv('Free-text assessment', { ...S.ai, api_key: S.ai.api_key ? '(set)' : '' });
     pa.push([]); pa.push([C('Evidence mapping', 'h2'), C('', 'h2')]);
     for (const e of ents) pv(I.ENTITY_LABELS[e], `Sheet "${mapped.meta?.[e]?.sheet}": ` + Object.entries(mapped.meta?.[e]?.resolved || {}).map(([k, v]) => `${k} = ${v}`).join('; '));
